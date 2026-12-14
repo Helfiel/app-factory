@@ -1,0 +1,11 @@
+// Drizzle schema: the single source of the database structure (D-025 in app-factory). Tables
+// are added by the epics that need them; `pnpm db:generate` writes the SQL migration, which is
+// reviewed and committed.
+{%- if database == 'postgres' %}
+// Money: `numeric(19, 4)` plus an ISO 4217 `currency` column, never `real`/`double precision`.
+// Instants: `timestamp({ withTimezone: true })`; calendar dates: `date`.
+{%- else %}
+// Money: integer minor units (cents) plus an ISO 4217 `currency` column, never `real`.
+// Instants: ISO 8601 UTC text or integer epoch milliseconds, one convention per project.
+{%- endif %}
+export {};

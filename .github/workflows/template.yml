@@ -1,0 +1,81 @@
+# Harness tests, and the project template rendered and verified for each database variant
+# (D-022, D-024). A template change that breaks a generated project fails here, not in an app.
+name: Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    name: Harness tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test "tests/*.test.mjs" "plugins/af-harness/tests/*.test.mjs"
+      - run: node template/tools/decisions/check-decisions.mjs
+
+  render:
+    name: Render and verify (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [postgres, sqlite]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        # Ephemeral CI-only database, unreachable outside the job. Not a real secret.
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: demo_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d demo_app"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      DATABASE_URL: postgres://app:ci-only-throwaway@localhost:5432/demo_app
+      DATABASE_PATH: ${{ github.workspace }}/../ci.db
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+      - name: Render the template
+        run: |
+          uvx --from "copier>=9.4,<10" copier copy --defaults --vcs-ref HEAD \
+            --data project_slug=demo-app --data database=${{ matrix.database }} \
+            . "$RUNNER_TEMP/demo-app"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install, verify, migrations, build
+        working-directory: ${{ runner.temp }}/demo-app
+        run: |
+          corepack enable
+          git init -q -b main && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm render
+          pnpm install
+          pnpm verify
+          pnpm db:generate
+          test -z "$(git status --porcelain packages/db/migrations)"
+          pnpm db:migrate
+          pnpm build

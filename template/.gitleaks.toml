@@ -1,0 +1,22 @@
+# gitleaks: default ruleset plus project rules. Runs in pre-commit and in CI (D-006).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "pem-private-key"
+description = "PEM private key"
+regex = '''-----BEGIN ((RSA|EC|OPENSSH|ENCRYPTED) )?PRIVATE KEY-----'''
+keywords = ["private key"]
+
+[[rules]]
+id = "postgres-url-with-password"
+description = "Postgres URL with an inline password"
+regex = '''postgres(ql)?://[^:\s/]+:([^@\s<$]{6,})@'''
+secretGroup = 2
+keywords = ["postgres"]
+
+[[allowlists]]
+description = "Throwaway CI database password (ephemeral service container, unreachable outside the job)"
+condition = "AND"
+paths = ['''^\.github/workflows/ci\.yml$''']
+regexes = ['''^ci-only-throwaway$''']

@@ -1,0 +1,40 @@
+# CLAUDE.md — {{ project_slug }}
+
+Generated from the app-factory template (`.copier-answers.yml`). The always-on engineering rules
+are in `.claude/rules/` (managed by app-factory: change them there, then `copier update`).
+Procedures come from the `af-harness` plugin (`/af-harness:*`).
+
+## Start here
+- If `docs/product/brief.md`, `docs/design/brand.json` or `docs/product/story-map.md` has
+  `status: draft`, run `/af-harness:project-setup` before anything else (05-project-setup.md).
+- Plan: `docs/product/story-map.md` → `docs/ROADMAP.md` (generated) → `docs/epics/`.
+- Decisions: `docs/decisions.md` (ADRs in `docs/adr/`). Design: `docs/design/DESIGN.md`.
+
+## Stack
+pnpm workspace · Node 24 · strict TypeScript · Next.js 16 App Router + React 19 + Tailwind CSS 4
++ next-intl (`apps/web`) · {% if database == 'postgres' %}PostgreSQL 16{% else %}SQLite{% endif %} + Drizzle (`packages/db`) · Vitest · ESLint + Prettier ·
+Docker (`infra/`) · GitHub Actions CI · gitleaks + pre-commit.
+
+## Commands
+```bash
+pnpm install
+{%- if database == 'postgres' %}
+docker compose -f infra/docker-compose.yml --env-file .env up -d db   # local Postgres
+{%- endif %}
+pnpm dev                 # web on :3000
+pnpm verify              # format, lint, typecheck, tests, docs checks (= CI, = Stop hook)
+pnpm tokens              # brand.json -> apps/web/src/styles/tokens.css
+pnpm roadmap             # story map + epics -> docs/ROADMAP.md
+pnpm db:generate         # schema change -> SQL migration in packages/db/migrations (commit it)
+pnpm db:migrate          # apply migrations
+pnpm build
+```
+
+## Map
+```
+apps/web/          Next.js App Router. src/app, src/i18n (en, it catalogs), src/styles (tokens)
+packages/db/       Drizzle schema, client, migrations, migrate script
+infra/             Dockerfile (targets web, migrate), docker-compose.yml (local)
+tools/             app-factory tools: design tokens, mockups, roadmap, decisions check
+docs/              product/, design/, epics/, operations/, adr/, decisions.md
+```

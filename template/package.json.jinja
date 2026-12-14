@@ -1,0 +1,45 @@
+{
+  "name": "{{ project_slug }}",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm -r build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "tokens": "node tools/design/build-tokens.mjs",
+    "roadmap": "node tools/roadmap/build-roadmap.mjs",
+    "db:generate": "pnpm --filter db generate",
+    "db:migrate": "pnpm --filter db migrate",
+    "check:docs": "node tools/design/build-tokens.mjs --check && node tools/roadmap/build-roadmap.mjs --check && node tools/decisions/check-decisions.mjs && node tools/design/build-mockups.mjs --check",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@next/eslint-plugin-next": "16.5.1",
+    "@types/node": "24.19.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+{%- if database == 'sqlite' %}
+      "better-sqlite3",
+{%- endif %}
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+# Local development services. Production deployment context: docs/operations/deployment.md.
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d{% if database == 'postgres' %} db{% endif %}
+#   docker compose -f infra/docker-compose.yml --env-file .env --profile full up -d --build
+name: {{ project_slug }}
+{%- set dbname = project_slug | replace('-', '_') %}
+{%- if database == 'postgres' %}
+{%- set dbenv = "DATABASE_URL: postgres://app:${POSTGRES_PASSWORD}@db:5432/" ~ dbname %}
+{%- else %}
+{%- set dbenv = "DATABASE_PATH: /data/" ~ project_slug ~ ".db" %}
+{%- endif %}
+
+services:
+{%- if database == 'postgres' %}
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: {{ dbname }}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d {{ dbname }}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+{% endif %}
+  migrate:
+    profiles: [full]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: migrate
+    environment:
+      {{ dbenv }}
+{%- if database == 'postgres' %}
+    depends_on:
+      db:
+        condition: service_healthy
+{%- else %}
+    volumes:
+      - sqlite:/data
+{%- endif %}
+
+  web:
+    profiles: [full]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: web
+    ports:
+      - '127.0.0.1:3000:3000'
+    environment:
+      {{ dbenv }}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+{%- if database == 'sqlite' %}
+    volumes:
+      - sqlite:/data
+{%- endif %}
+
+volumes:
+  {{ 'pgdata' if database == 'postgres' else 'sqlite' }}:

@@ -14,6 +14,24 @@ template, shared configuration and UI building blocks. Status: **draft, harness 
 Template baseline for new projects (decided 2026-12-14): Next.js 16 App Router, Tailwind CSS 4.
 Existing apps are not forced to migrate.
 
+## Start a new project
+
+Paste the prompt in [`docs/bootstrap-prompt.md`](docs/bootstrap-prompt.md) into the first thread
+of the new project ([D-023]). It runs the template with Copier, verifies and commits on `main`,
+then starts `/af-harness:project-setup`, which ends by producing the Claude project instructions.
+
+```
+uvx --from "copier>=9.4,<10" copier copy gh:Helfiel/app-factory <dir>   # new project
+uvx --from "copier>=9.4,<10" copier update                              # inside a project
+```
+
+`copier.yml` asks only `project_slug`, `github_repo` and `database` (`postgres` default, `sqlite`
+variant, [D-025]). A generated project is a pnpm workspace ([D-022]): `apps/web` (Next.js 16,
+React 19, Tailwind 4, next-intl en/it), `packages/db` (Drizzle schema, migrations, migrate
+script), `infra/` (Dockerfile targets `web` and `migrate`, local compose), CI with gitleaks
+([D-024]), pre-commit, and `pnpm verify`. `.github/workflows/template.yml` renders and verifies
+both database variants on every push.
+
 Why rules are not in the plugin: Claude Code does not load a `CLAUDE.md` from a plugin, so
 always-on principles live in each repo's `.claude/rules/` (copied by the template), while
 procedures (skills) and enforcement (hooks) live in the plugin.
@@ -79,6 +97,8 @@ Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns"
 
 ```
 node --test "tests/*.test.mjs" "plugins/af-harness/tests/*.test.mjs"
+# template: render it and run pnpm verify (what template.yml does in CI)
+uvx --from "copier>=9.4,<10" copier copy --defaults --vcs-ref HEAD --data project_slug=demo-app . /tmp/demo-app
 node template/tools/decisions/check-decisions.mjs
 claude plugin validate .
 ```

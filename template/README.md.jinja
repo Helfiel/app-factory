@@ -1,0 +1,22 @@
+# {{ project_slug }}
+
+> Product description is written by project setup in `docs/product/brief.md`.
+
+Generated from [app-factory](https://github.com/Helfiel/app-factory). Update the shared
+template parts with `uvx --from "copier>=9.4,<10" copier update`.
+
+## Development
+
+```bash
+corepack enable
+pnpm install
+cp .env.example .env       # then fill in the values
+{%- if database == 'postgres' %}
+docker compose -f infra/docker-compose.yml --env-file .env up -d db
+{%- endif %}
+pnpm db:migrate
+pnpm dev
+```
+
+`pnpm verify` runs the same checks as CI. Install the git hooks once per machine:
+`pre-commit install --hook-type pre-commit --hook-type pre-push`.

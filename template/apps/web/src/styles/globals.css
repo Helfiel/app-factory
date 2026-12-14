@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+/* Generated from docs/design/brand.json by `pnpm tokens` (10-ui.md "Tokens"). */
+@import './tokens.css';
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}

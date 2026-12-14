@@ -1,0 +1,32 @@
+{
+  "name": "db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "node src/migrate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+{%- if database == 'postgres' %}
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1"
+{%- else %}
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4"
+{%- endif %}
+  },
+  "devDependencies": {
+{%- if database == 'postgres' %}
+    "@types/pg": "8.23.1",
+{%- else %}
+    "@types/better-sqlite3": "9.6.0",
+{%- endif %}
+    "drizzle-kit": "0.31.11"
+  }
+}

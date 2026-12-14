@@ -227,3 +227,59 @@
 - **Alternatives rejected:** CI deploying over SSH with a deploy key (an inbound credential in
   GitHub and more moving parts); What's Up Docker (UI and 30+ notifiers, more than needed);
   keeping the archived watchtower (no security fixes).
+
+## [D-022] Project template: Copier wrapper over `template/`, pnpm workspace baseline
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** claude (delegated by owner)
+- **Decision:** `copier.yml` at the repo root renders `template/` (only `*.jinja` files are
+  templated). A generated project is a pnpm workspace: `apps/web` (Next.js 16 App Router,
+  React 19, Tailwind CSS 4, next-intl with en/it and no locale in the URL), `packages/db`, `infra/`
+  (Dockerfile with `web` and `migrate` targets, local compose), CI, gitleaks, pre-commit, and one
+  `pnpm verify` (format, lint, typecheck, tests, token/roadmap/decision/mockup checks). Versions
+  are pinned exactly; generated tokens and roadmap ship up to date so `pnpm verify` passes on a
+  fresh project. Template questions are only `project_slug`, `github_repo` and `database`; the
+  product name and everything else come from project setup.
+- **Alternatives rejected:** a single Next.js package at the root (a DB package or an API later
+  means restructuring; three of four apps are already workspaces); GitHub template repository
+  (no updates, D-001).
+- **ADR:** [D-022-copier-template-baseline](adr/D-022-copier-template-baseline.md)
+
+## [D-023] New projects bootstrap by running the template, not by reading app-factory
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** A new project is started by pasting the standard prompt in
+  `docs/bootstrap-prompt.md` into the new project's first thread: it runs `copier copy
+  gh:Helfiel/app-factory`, installs, runs `pnpm verify`, commits on `main`, then starts
+  `/af-harness:project-setup`, whose last step produces the Claude project instructions block.
+- **Alternatives rejected:** the new project's agent reads app-factory and recreates it
+  (non-deterministic, loses the template link so `copier update` stops working); app-factory's
+  own sessions initialise other repos (writes outside the project's scope; the setup wizard
+  belongs with the agent that will build the app).
+
+## [D-024] CI ships in the template
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** Every project starts with `.github/workflows/ci.yml`: `pnpm verify`, a check that
+  the Drizzle schema and the committed migrations agree, migrations applied on a clean
+  database, `pnpm build`, Docker build of both targets, and a pinned, checksum-verified gitleaks
+  scan of the full history. app-factory runs the same pipeline on a rendered project for each
+  database variant (`.github/workflows/template.yml`).
+- **Alternatives rejected:** CI added per project later (each project rebuilds it differently;
+  Claude hooks do not run on every surface, D-006).
+
+## [D-025] Database: PostgreSQL 16 + Drizzle by default, SQLite + Drizzle as a variant
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** The template question `database` defaults to `postgres` (PostgreSQL 16 in
+  compose, `pg` driver); `sqlite` (better-sqlite3) is for prototypes and local, single-writer
+  apps. Both use Drizzle for schema and SQL migrations in `packages/db`, applied by a one-shot
+  `migrate` step, never at app boot.
+- **Alternatives rejected:** raw `pg` without a schema tool as in SPFA and Exavo (schema lives
+  only in SQL files, no typed queries); SQLite by default (weak concurrent writes, no exact
+  decimal type, moving to Postgres later is a real migration).
+- **ADR:** [D-025-database-default](adr/D-025-database-default.md)
+
+## [D-026] One-time write exception on travel-app to test the template
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** For this test only, the App Factory project may write to `Helfiel/travel-app`
+  (empty repository): generate it from the template on `main`, run `pnpm verify`, check CI and
+  that the setup gate starts. The setup wizard's answers are left to the owner. After the test,
+  travel-app is read-only again in this project.
+- **Alternatives rejected:** testing in an `examples/` folder of app-factory (does not exercise
+  the real `copier copy` from GitHub, a real CI run, or a cold-start session).

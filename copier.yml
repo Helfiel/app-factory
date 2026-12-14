@@ -1,0 +1,33 @@
+# Copier configuration of the app-factory project template (D-022, D-023).
+# New project:  uvx --from "copier>=9.4,<10" copier copy gh:Helfiel/app-factory <dir>   (see docs/bootstrap-prompt.md)
+# Update:       uvx --from "copier>=9.4,<10" copier update                         (inside a generated project)
+_min_copier_version: "9.4.0"
+_subdirectory: template
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+_exclude:
+  - "**/.DS_Store"
+  - "**/node_modules"
+  - "**/.next"
+
+project_slug:
+  type: str
+  help: Package and folder name (kebab-case, e.g. travel-app). Not the product name, which is chosen at project setup.
+  default: "{{ _copier_conf.dst_path | realpath | basename }}"
+  validator: >-
+    {% if not (project_slug | regex_search('^[a-z][a-z0-9-]*[a-z0-9]$')) %}Use kebab-case: lowercase letters, digits and dashes.{% endif %}
+
+github_repo:
+  type: str
+  help: GitHub repository as owner/name.
+  default: "Helfiel/{{ project_slug }}"
+  validator: >-
+    {% if not (github_repo | regex_search('^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$')) %}Use owner/name.{% endif %}
+
+database:
+  type: str
+  help: Database (D-025). postgres is the default; sqlite only for prototypes or truly local, single-writer apps.
+  choices:
+    PostgreSQL 16 + Drizzle (default): postgres
+    SQLite + Drizzle (prototype or local-only app): sqlite
+  default: postgres

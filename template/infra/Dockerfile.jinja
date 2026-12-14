@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1
+# Multi-target, multi-arch image (linux/amd64 and linux/arm64).
+#   docker buildx build -f infra/Dockerfile --target web --platform linux/amd64,linux/arm64 .
+#   docker buildx build -f infra/Dockerfile --target migrate --platform linux/amd64,linux/arm64 .
+# No secrets are baked in: configuration comes from environment variables at runtime.
+
+ARG NODE_VERSION=24
+
+FROM node:${NODE_VERSION}-bookworm-slim AS base
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NEXT_TELEMETRY_DISABLED=1
+RUN corepack enable
+WORKDIR /repo
+
+FROM base AS deps
+{%- if database == 'sqlite' %}
+# better-sqlite3 compiles its native addon from source.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 make g++ \
+ && rm -rf /var/lib/apt/lists/*
+{%- endif %}
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc ./
+COPY apps/web/package.json apps/web/
+COPY packages/db/package.json packages/db/
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+
+FROM deps AS build
+COPY . .
+RUN pnpm --filter web build \
+ && pnpm --filter db deploy --prod --legacy /out/db
+
+# ---------- DB migrations (one-shot job, D-025 in app-factory) ----------
+FROM node:${NODE_VERSION}-bookworm-slim AS migrate
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build --chown=node:node /out/db ./
+USER node
+CMD ["node", "src/migrate.ts"]
+
+# ---------- Web ----------
+FROM node:${NODE_VERSION}-bookworm-slim AS web
+ARG APP_VERSION=0.0.0
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000 APP_VERSION=${APP_VERSION}
+WORKDIR /app
+COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
+COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static
+USER node
+EXPOSE 3000
+CMD ["node", "apps/web/server.js"]

@@ -1,0 +1,29 @@
+{%- if database == 'postgres' -%}
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
+import { requireEnv } from './env.ts';
+import * as schema from './schema.ts';
+
+export type Database = ReturnType<typeof createDb>['db'];
+
+/** Creates a pooled connection from DATABASE_URL. Call once per process; close with `pool.end()`. */
+export function createDb(env: NodeJS.ProcessEnv = process.env) {
+  const pool = new Pool({ connectionString: requireEnv('DATABASE_URL', env) });
+  return { db: drizzle(pool, { schema }), pool };
+}
+{%- else -%}
+import Sqlite from 'better-sqlite3';
+import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { requireEnv } from './env.ts';
+import * as schema from './schema.ts';
+
+export type Database = ReturnType<typeof createDb>['db'];
+
+/** Opens the SQLite file at DATABASE_PATH (WAL, foreign keys on). Close with `sqlite.close()`. */
+export function createDb(env: NodeJS.ProcessEnv = process.env) {
+  const sqlite = new Sqlite(requireEnv('DATABASE_PATH', env));
+  sqlite.pragma('journal_mode = WAL');
+  sqlite.pragma('foreign_keys = ON');
+  return { db: drizzle(sqlite, { schema }), sqlite };
+}
+{%- endif %}

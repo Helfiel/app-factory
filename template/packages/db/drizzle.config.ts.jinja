@@ -1,0 +1,22 @@
+import { defineConfig } from 'drizzle-kit';
+import { loadRootEnv } from './src/env.ts';
+
+loadRootEnv();
+
+export default defineConfig({
+{%- if database == 'postgres' %}
+  dialect: 'postgresql',
+{%- else %}
+  dialect: 'sqlite',
+{%- endif %}
+  schema: './src/schema.ts',
+  out: './migrations',
+  strict: true,
+  verbose: true,
+{%- if database == 'postgres' %}
+  // Only `migrate`/`push`/`studio` need a connection; `generate` works offline.
+  dbCredentials: { url: process.env.DATABASE_URL ?? '' },
+{%- else %}
+  dbCredentials: { url: process.env.DATABASE_PATH ?? '' },
+{%- endif %}
+});

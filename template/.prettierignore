@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+coverage
+pnpm-lock.yaml
+.copier-answers.yml
+# Prose and generated or app-factory-managed files: not reformatted.
+*.md
+docs/
+tools/
+.claude/
+apps/web/src/styles/tokens.css
+apps/web/next-env.d.ts
+packages/db/migrations

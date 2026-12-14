@@ -1,0 +1,94 @@
+{%- set dbname = project_slug | replace('-', '_') -%}
+# Continuous integration (D-024 in app-factory): the guarantee that runs even where Claude hooks
+# do not. Every push to main and every pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-{% raw %}${{ github.ref }}{% endraw %}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify, migrations, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+{%- if database == 'postgres' %}
+    services:
+      postgres:
+        image: postgres:16-alpine
+        # Ephemeral CI-only database, unreachable outside the job. Not a real secret.
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: {{ dbname }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d {{ dbname }}"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+{%- endif %}
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+{%- if database == 'postgres' %}
+      DATABASE_URL: postgres://app:ci-only-throwaway@localhost:5432/{{ dbname }}
+{%- else %}
+      DATABASE_PATH: {% raw %}${{ runner.temp }}{% endraw %}/ci.db
+{%- endif %}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - name: Schema and committed migrations agree
+        run: |
+          pnpm db:generate
+          test -z "$(git status --porcelain packages/db/migrations)" || { git status --porcelain packages/db/migrations; echo "Schema changed without a committed migration: run pnpm db:generate and commit it."; exit 1; }
+      - name: Migrations apply on a clean database
+        run: pnpm db:migrate
+      - run: pnpm build
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build web and migrate targets (amd64, not pushed)
+        run: |
+          docker buildx build -f infra/Dockerfile --target web .
+          docker buildx build -f infra/Dockerfile --target migrate .
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          curl -sSL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks
+      - name: Scan full history
+        run: ./gitleaks git --redact --verbose --config .gitleaks.toml .

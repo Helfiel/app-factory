@@ -1,0 +1,17 @@
+node_modules/
+.next/
+next-env.d.ts
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!.env.example.jinja
+*.pem
+*.key
+.DS_Store
+.claude/.af-harness/
+.claude/settings.local.json
+data/*.db
+data/*.db-*

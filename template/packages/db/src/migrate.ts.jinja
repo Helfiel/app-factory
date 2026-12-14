@@ -1,0 +1,30 @@
+// Applies the committed SQL migrations in ../migrations. Used locally (`pnpm db:migrate`),
+// in CI and by the `migrate` image target (infra/Dockerfile).
+import { fileURLToPath } from 'node:url';
+{%- if database == 'postgres' %}
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
+{%- else %}
+import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
+{%- endif %}
+import { createDb } from './client.ts';
+import { loadRootEnv } from './env.ts';
+
+const migrationsFolder = fileURLToPath(new URL('../migrations', import.meta.url));
+
+loadRootEnv();
+{%- if database == 'postgres' %}
+const { db, pool } = createDb();
+try {
+  await migrate(db, { migrationsFolder });
+} finally {
+  await pool.end();
+}
+{%- else %}
+const { db, sqlite } = createDb();
+try {
+  migrate(db, { migrationsFolder });
+} finally {
+  sqlite.close();
+}
+{%- endif %}
+console.warn('Migrations applied.');

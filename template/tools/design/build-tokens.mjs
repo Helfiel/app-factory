@@ -101,7 +101,7 @@ body {
 function main() {
   const args = process.argv.slice(2);
   const check = args.includes("--check");
-  const [brandPath = "docs/design/brand.json", outPath = "src/styles/tokens.css"] = args.filter((a) => a !== "--check");
+  const [brandPath = "docs/design/brand.json", outPath = "apps/web/src/styles/tokens.css"] = args.filter((a) => a !== "--check");
   const brand = JSON.parse(readFileSync(brandPath, "utf8"));
   if (brand.accent.role === "signature" && !brand.accent.signatureElement) {
     console.error("brand.json: accent.role is 'signature' but accent.signatureElement is empty.");

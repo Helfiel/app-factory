@@ -11,6 +11,11 @@ tokens and the roadmap and record the choices, in four phases and in this order.
 batches (max 3-4 questions per turn), always with options and a recommendation, in Italian.
 Write each answer into the files as soon as it is given, so a pause loses nothing.
 
+## Phase 0 - Preconditions
+The repo must have been generated from the app-factory template: `.copier-answers.yml` exists
+and `pnpm verify` passes. If not, stop and point the owner to app-factory
+`docs/bootstrap-prompt.md` ([D-023]); never recreate the template by hand.
+
 ## Phase 1 - Scope (`brief.md`)
 1. Purpose in one sentence; who uses it, how often, on which device, in which moment.
 2. 3-5 measurable outcomes, written with ids in `story-map.md` "Outcomes"; explicit non-goals
@@ -18,7 +23,10 @@ Write each answer into the files as soon as it is given, so a pause loses nothin
 3. Domain: key concepts, data sources, sensitive data, regulatory constraints.
 4. Locales and currency: default English + Italian and EUR. Add others only if the owner
    names them.
-5. Project type, by asking which statement fits best:
+5. Data store: read `database` in `.copier-answers.yml` (default `postgres`, D-025). Confirm it
+   against the domain: SQLite only for prototypes or local, single-writer apps. To switch, run
+   `uvx --from "copier>=9.4,<10" copier update --data database=sqlite` while no migration exists.
+6. Project type, by asking which statement fits best:
    - "Users work through lots of data: tables, filters, corrections" → `data-dense-tool`
    - "The product revolves around one figure or signal that users come back to read"
      → `insight-instrument`
@@ -97,7 +105,9 @@ build is the R1 journey the owner will use first.
    typography, primary platform, each override) via `/af-harness:decision`.
 3. Set `status` to `approved` in `brief.md`, `brand.json` and `story-map.md` only after the
    owner confirms the summary; run `node tools/roadmap/build-roadmap.mjs`.
-4. Fill `docs/product/claude-project-instructions.md` (D-019): repository, write scope and
+4. Replace the placeholder product name in `apps/web/src/i18n/messages/{en,it}.json`
+   (`app.title`) and the description line of `README.md` with the approved name and purpose.
+5. Fill `docs/product/claude-project-instructions.md` (D-019): repository, write scope and
    product purpose in the placeholders, nothing else changed unless the owner asks. Set its
    `status: approved`, show the block, and ask the owner to paste it into the claude.ai Project
    instructions, so the coordinator follows the advisor role, language and git rules too. Commit on `main`.
