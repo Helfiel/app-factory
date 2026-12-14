@@ -2,7 +2,8 @@
 id: E00
 title: Short imperative title
 status: proposed
-phase: ""
+journey: J1
+release: R1
 order: 0
 depends_on: []
 mockups: []
@@ -13,7 +14,9 @@ decisions: []
 <!-- Copy to docs/epics/E<NN>-<slug>.md. The id is permanent: never renumber, never reuse a
 cancelled number. Status lives ONLY in the front matter above; docs/ROADMAP.md is generated
 from it (node tools/roadmap/build-roadmap.mjs). Statuses: proposed, ready, in-progress, done,
-parked, cancelled. -->
+parked, cancelled. `journey` and `release` place the epic in one cell of
+docs/product/story-map.md (D-016): an epic is a journey x release slice. Epics exist only for
+releases in the `now` or `next` horizon; `order` sorts epics inside their release. -->
 
 ## Outcome
 <!-- What the user can observe when this is done, in 1-3 sentences. No implementation. -->

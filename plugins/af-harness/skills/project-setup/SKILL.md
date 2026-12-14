@@ -1,18 +1,20 @@
 ---
 name: project-setup
-description: Onboarding wizard for a new project - defines scope, brand identity and UX/UI parameters before any feature work. Use when docs/product/brief.md or docs/design/brand.json has status draft, when starting a new project from app-factory, or when the owner asks to (re)define brand or UX.
+description: Onboarding wizard for a new project - defines scope, brand identity, UX/UI parameters and the first story map before any feature work. Use when docs/product/brief.md or docs/design/brand.json has status draft, when starting a new project from app-factory, or when the owner asks to (re)define brand or UX.
 ---
 
 # Project setup wizard
 
-Goal: fill `docs/product/brief.md`, `docs/design/brand.json` and `docs/design/DESIGN.md`,
-generate the tokens and record the choices, in three phases and in this order. Ask in small
+Goal: fill `docs/product/brief.md`, `docs/design/brand.json`, `docs/design/DESIGN.md` and
+`docs/product/story-map.md`, generate the tokens and the roadmap and record the choices, in
+four phases and in this order. Ask in small
 batches (max 3-4 questions per turn), always with options and a recommendation, in Italian.
 Write each answer into the files as soon as it is given, so a pause loses nothing.
 
 ## Phase 1 - Scope (`brief.md`)
 1. Purpose in one sentence; who uses it, how often, on which device, in which moment.
-2. 3-5 measurable goals; explicit non-goals.
+2. 3-5 measurable outcomes, written with ids in `story-map.md` "Outcomes"; explicit non-goals
+   in the brief.
 3. Domain: key concepts, data sources, sensitive data, regulatory constraints.
 4. Locales and currency: default English + Italian and EUR. Add others only if the owner
    names them.
@@ -61,9 +63,15 @@ Defaults by project type (propose them, the owner decides):
    en/it label, meaning, colour pair → `brand.json` `domainStates`; meaning → `DESIGN.md`.
 5. Any override of the base UI rules (`.claude/rules/10-ui.md`) → `DESIGN.md` "Overrides".
 
+## Phase 4 - Story map (`story-map.md`, D-016)
+Run the "Build" part of `/af-harness:roadmap`: journeys (4-8, one mockup page each), the walking
+skeleton R1, the next one or two releases with their outcome and exit evidence, the rest as
+Later backlog lines. Create epics only for the `now` and `next` releases. The first mockup to
+build is the R1 journey the owner will use first.
+
 ## Finish
 1. `node tools/design/build-tokens.mjs` must pass (contrast) and write the tokens.
 2. Record one `docs/decisions.md` entry per major choice (project type, accent and role,
    typography, primary platform, each override) via `/af-harness:decision`.
-3. Set `status` to `approved` in `brief.md` and `brand.json` only after the owner confirms
-   the summary. Commit on `main`.
+3. Set `status` to `approved` in `brief.md`, `brand.json` and `story-map.md` only after the
+   owner confirms the summary; run `node tools/roadmap/build-roadmap.mjs`. Commit on `main`.

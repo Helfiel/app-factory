@@ -147,3 +147,21 @@
   private Artifact for inline comments.
 - **Alternatives rejected:** mockups for the whole app up front (big design up front, rewritten
   anyway); permanently live mockups (double maintenance); per-project Python generators.
+
+## [D-016] Roadmap as a story map with Now/Next/Later horizons
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** A flat list of numbered epics does not survive mockup-first work. In Exavo the
+  epics were cut by technical capability while mockups are cut by user journey, so screens
+  had no owning epic, the list grew from 30 to 37 epics in four days and was reordered several
+  times, and far-future epics carried detailed specs that were rewritten anyway.
+- **Decision:** The plan is `docs/product/story-map.md` (user story mapping, Patton): outcomes
+  at the top, user journeys as columns (each one mockup page), releases as rows, R1 a walking
+  skeleton (Cockburn) that is deployed and uses real data. An epic is one journey x release cell
+  (`journey:`/`release:` front matter). Horizons `now`/`next`/`later` (one `now`): only `now`
+  epics are fully specified with live mockups, `next` epics are stubs, `later` ideas are backlog
+  lines with no epic number. The map is re-planned at every release exit (rolling wave). The
+  generator renders the matrix and enforces these rules in `--check`. Project setup gains a
+  fourth phase that builds the first map; skill `/af-harness:roadmap`.
+- **Alternatives rejected:** a numbered list with phases (reshuffled constantly, numbers
+  assigned too early); dated timelines (false precision for a single-owner product); a separate
+  release-plan file (one more document to keep in sync).

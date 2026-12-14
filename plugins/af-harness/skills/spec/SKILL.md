@@ -8,8 +8,11 @@ description: Write or revise an epic specification (outcome, scope, EARS accepta
 1. **Interview, briefly.** Ask the owner (Italian, small batches, options + recommendation)
    only what the brief, decisions and existing epics do not already answer: the user-visible
    outcome, what is in and out, dependencies, data touched, risks.
-2. **Write the file** from `docs/epics/_TEMPLATE.md` as `docs/epics/E<NN>-<slug>.md`, next free
-   number, `status: proposed`.
+2. **Place it on the story map first** (`docs/product/story-map.md`): pick its journey and
+   release. If the release is `later`, add a backlog line instead and stop: no number yet. If
+   it fits no journey, discuss with the owner (`/af-harness:roadmap`).
+   **Write the file** from `docs/epics/_TEMPLATE.md` as `docs/epics/E<NN>-<slug>.md`, next free
+   number, `status: proposed`, `journey:` and `release:` set.
 3. **Acceptance criteria in EARS**, one behaviour each, testable, with a verification tag:
    - ubiquitous: `The <system> shall <response>.`
    - event: `When <trigger>, the <system> shall <response>.`
@@ -29,5 +32,5 @@ description: Write or revise an epic specification (outcome, scope, EARS accepta
       are the requirement).
    6. Terminology consistent with the glossary/brief.
 6. **Fresh-context review:** run the `spec-reviewer` agent on the file and address its findings.
-7. Set `status: ready` only when 5 and 6 are clean; record any choice made on the way via
+7. Set `status: ready` only when 5 and 6 are clean and the epic's release is `now`; record any choice made on the way via
    `/af-harness:decision`; run `node tools/roadmap/build-roadmap.mjs`; commit on `main`.

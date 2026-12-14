@@ -8,10 +8,16 @@
 // least one test file (names containing .test. or .spec.) unless the AC is tagged [manual]
 // or marked withdrawn. Mockup alignment: an AC citing mockups/<page>.html needs an element
 // with data-ac="<id>" in docs/design/mockups/src/<page>.html, and every data-ac must name a live AC.
+// Story map (D-016): when docs/product/story-map.md declares journeys and releases, every live
+// epic must name a known `journey` and `release`; epics exist only in Now/Next releases (Later
+// items have no number yet); ready/in-progress epics belong to the single Now release; and the
+// roadmap opens with the journeys x releases matrix.
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 export const STATUSES = ["proposed", "ready", "in-progress", "done", "parked", "cancelled"];
+export const HORIZONS = ["done", "now", "next", "later"];
+export const CROSS_CUTTING = "cross-cutting";
 const ROOT = process.cwd();
 const BEGIN = "<!-- BEGIN GENERATED ROADMAP -->";
 const END = "<!-- END GENERATED ROADMAP -->";
@@ -82,7 +88,90 @@ export function mockupAlignment(epics, mockupAcs) {
   return errors;
 }
 
+const ord = (e) => e.fm.order ?? Number.MAX_SAFE_INTEGER; // unordered epics sort last
 const normalizeAc = (id) => id.replace(/^AC-0*(\d+)\./, "AC-$1.");
+
+/** Rows of the first markdown table after "## <heading>", keyed by the header's first word, lower case. */
+export function parseTable(text, heading) {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((l) => new RegExp(`^##\\s+${heading}\\b`, "i").test(l.trim()));
+  if (start < 0) return [];
+  const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  const rows = [];
+  let header = null;
+  for (let i = start + 1; i < lines.length; i++) {
+    const l = lines[i].trim();
+    if (/^#{1,2}\s/.test(l)) break;
+    if (!l.startsWith("|")) {
+      if (header) break;
+      continue;
+    }
+    if (!header) header = cells(l).map((h) => h.toLowerCase().split(/[\s(]/)[0]);
+    else if (!/^\|?\s*:?-+/.test(l)) {
+      const c = cells(l);
+      rows.push(Object.fromEntries(header.map((h, j) => [h, (c[j] ?? "").replace(/`/g, "")])));
+    }
+  }
+  return rows.filter((r) => r.id && !/^<.*>$/.test(r.id));
+}
+
+/** Journeys and releases from docs/product/story-map.md, or null when it declares none. */
+export function parseStoryMap(text) {
+  text = text.replace(/<!--[\s\S]*?-->/g, ""); // example tables inside comments are ignored
+  const journeys = parseTable(text, "Journeys").map((r) => ({ id: r.id, name: r.journey ?? "", mockup: r.mockup ?? "" }));
+  const releases = parseTable(text, "Releases").map((r) => ({ id: r.id, name: r.name ?? "", horizon: (r.horizon ?? "").toLowerCase() }));
+  return journeys.length || releases.length ? { journeys, releases } : null;
+}
+
+export function validateStoryMap(map, epics) {
+  const errors = [];
+  const check = (rows, re, kind) => {
+    const seen = new Set();
+    for (const r of rows) {
+      if (!re.test(r.id)) errors.push(`story-map: ${kind} id "${r.id}" must match ${re}`);
+      if (seen.has(r.id)) errors.push(`story-map: duplicate ${kind} ${r.id}`);
+      seen.add(r.id);
+    }
+  };
+  check(map.journeys, /^J\d+$/, "journey");
+  check(map.releases, /^R\d+$/, "release");
+  for (const r of map.releases) if (!HORIZONS.includes(r.horizon)) errors.push(`story-map: release ${r.id} horizon "${r.horizon}" not in ${HORIZONS.join(", ")}`);
+  const now = map.releases.filter((r) => r.horizon === "now");
+  if (now.length > 1) errors.push(`story-map: only one release can be "now" (found ${now.map((r) => r.id).join(", ")})`);
+  const journeys = new Set([...map.journeys.map((j) => j.id), CROSS_CUTTING]);
+  const releases = new Map(map.releases.map((r) => [r.id, r]));
+  for (const e of epics) {
+    const { id, status, journey, release } = e.fm;
+    if (status === "cancelled") continue;
+    if (!journeys.has(journey)) errors.push(`${e.file}: journey "${journey ?? ""}" is not a journey of the story map (or "${CROSS_CUTTING}")`);
+    const r = releases.get(release);
+    if (!r) {
+      errors.push(`${e.file}: release "${release ?? ""}" is not a release of the story map`);
+      continue;
+    }
+    if (status === "parked") continue;
+    if (r.horizon === "later") errors.push(`${e.file}: ${release} is "later"; Later items stay in the story map without an epic number`);
+    if (["ready", "in-progress"].includes(status) && r.horizon !== "now") errors.push(`${e.file}: ${id} is ${status} but ${release} is not the "now" release`);
+    if (r.horizon === "done" && status !== "done") errors.push(`${e.file}: ${release} is done but ${id} is ${status}`);
+  }
+  return errors;
+}
+
+export function renderMatrix(map, epics) {
+  const live = epics.filter((e) => e.fm.status !== "cancelled");
+  const cols = [...map.journeys];
+  if (live.some((e) => e.fm.journey === CROSS_CUTTING)) cols.push({ id: CROSS_CUTTING, name: "Cross-cutting" });
+  const lines = ["## Story map", "", `| Release | Horizon | ${cols.map((j) => (j.id === CROSS_CUTTING ? j.name : `${j.id} ${j.name}`)).join(" | ")} |`, `|---|---|${cols.map(() => "---|").join("")}`];
+  for (const r of map.releases) {
+    const cell = (j) => live
+      .filter((e) => e.fm.release === r.id && e.fm.journey === j.id)
+      .sort((a, b) => ord(a) - ord(b))
+      .map((e) => `[${e.fm.id}](epics/${e.file}) ${e.fm.status}`)
+      .join("<br>");
+    lines.push(`| ${r.id} ${r.name} | ${r.horizon} | ${cols.map(cell).join(" | ")} |`);
+  }
+  return lines;
+}
 
 export function loadEpics(dir) {
   if (!existsSync(dir)) return [];
@@ -143,16 +232,29 @@ export function untraced(epics, testText) {
   return missing;
 }
 
-export function render(epics) {
+export function render(epics, map = null) {
   const live = epics.filter((e) => e.fm.status !== "cancelled");
-  const byOrder = [...live].sort((a, b) => (a.fm.order ?? 0) - (b.fm.order ?? 0) || a.fm.id.localeCompare(b.fm.id, "en", { numeric: true }));
-  const lines = [BEGIN, "", "## Dependency graph", "", "```mermaid", "graph LR"];
+  const rel = new Map((map?.releases ?? []).map((r, i) => [r.id, i]));
+  const byOrder = [...live].sort((a, b) =>
+    (rel.get(a.fm.release) ?? 0) - (rel.get(b.fm.release) ?? 0) || ord(a) - ord(b) || a.fm.id.localeCompare(b.fm.id, "en", { numeric: true }));
+  const lines = [BEGIN, ""];
+  if (map) lines.push(...renderMatrix(map, epics), "");
+  lines.push("## Dependency graph", "", "```mermaid", "graph LR");
   for (const e of live) lines.push(`  ${e.fm.id}["${e.fm.id} ${e.fm.title.replace(/"/g, "'")} · ${e.fm.status}"]`);
   for (const e of live) for (const d of e.fm.depends_on ?? []) lines.push(`  ${d} --> ${e.fm.id}`);
-  lines.push("```", "", "## Work order", "", "| Order | Epic | Phase | Status | Depends on | ACs |", "|---|---|---|---|---|---|");
-  for (const e of byOrder) {
-    const acs = e.criteria.filter((a) => !a.withdrawn).length;
-    lines.push(`| ${e.fm.order ?? ""} | [${e.fm.id} ${e.fm.title}](epics/${e.file}) | ${e.fm.phase ?? ""} | ${e.fm.status} | ${(e.fm.depends_on ?? []).join(", ")} | ${acs} |`);
+  lines.push("```", "", "## Work order", "");
+  if (map) {
+    lines.push("| Release | Order | Epic | Journey | Status | Depends on | ACs |", "|---|---|---|---|---|---|---|");
+    for (const e of byOrder) {
+      const acs = e.criteria.filter((a) => !a.withdrawn).length;
+      lines.push(`| ${e.fm.release ?? ""} | ${e.fm.order ?? ""} | [${e.fm.id} ${e.fm.title}](epics/${e.file}) | ${e.fm.journey ?? ""} | ${e.fm.status} | ${(e.fm.depends_on ?? []).join(", ")} | ${acs} |`);
+    }
+  } else {
+    lines.push("| Order | Epic | Phase | Status | Depends on | ACs |", "|---|---|---|---|---|---|");
+    for (const e of byOrder) {
+      const acs = e.criteria.filter((a) => !a.withdrawn).length;
+      lines.push(`| ${e.fm.order ?? ""} | [${e.fm.id} ${e.fm.title}](epics/${e.file}) | ${e.fm.phase ?? ""} | ${e.fm.status} | ${(e.fm.depends_on ?? []).join(", ")} | ${acs} |`);
+    }
   }
   const cancelled = epics.filter((e) => e.fm.status === "cancelled");
   if (cancelled.length) lines.push("", `Cancelled (numbers retired): ${cancelled.map((e) => e.fm.id).join(", ")}`);
@@ -164,13 +266,16 @@ export function merge(existing, generated) {
   if (existing && existing.includes(BEGIN) && existing.includes(END)) {
     return existing.slice(0, existing.indexOf(BEGIN)) + generated + existing.slice(existing.indexOf(END) + END.length);
   }
-  return `# Roadmap\n\nGenerated from the front matter of \`docs/epics/E*.md\`; edit the epics, then run\n\`node tools/roadmap/build-roadmap.mjs\`. Text outside the generated block is kept.\n\n${generated}\n`;
+  return `# Roadmap\n\nGenerated from \`docs/product/story-map.md\` and the front matter of \`docs/epics/E*.md\`; edit those, then run\n\`node tools/roadmap/build-roadmap.mjs\`. Text outside the generated block is kept.\n\n${generated}\n`;
 }
 
 function main() {
   const check = process.argv.includes("--check");
   const epics = loadEpics(join(ROOT, "docs", "epics"));
   const errors = validate(epics);
+  const mapFile = join(ROOT, "docs", "product", "story-map.md");
+  const map = existsSync(mapFile) ? parseStoryMap(readFileSync(mapFile, "utf8")) : null;
+  if (map) errors.push(...validateStoryMap(map, epics));
   const tests = listTestFiles(ROOT).map((f) => readFileSync(f, "utf8")).join("\n");
   errors.push(...mockupAlignment(epics, loadMockupAcs(join(ROOT, "docs", "design", "mockups", "src"))));
   const missing = untraced(epics, tests);
@@ -181,7 +286,7 @@ function main() {
   }
   const out = join(ROOT, "docs", "ROADMAP.md");
   const existing = existsSync(out) ? readFileSync(out, "utf8") : "";
-  const next = merge(existing, render(epics));
+  const next = merge(existing, render(epics, map));
   if (check) {
     if (existing !== next) {
       console.error("docs/ROADMAP.md is out of date: run node tools/roadmap/build-roadmap.mjs");

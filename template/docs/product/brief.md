@@ -12,7 +12,8 @@ status: draft
 <!-- Who, how often, on which device, in which moment. -->
 
 ## Goals
-<!-- 3-5 measurable outcomes. -->
+<!-- The 3-5 measurable outcomes live with ids in story-map.md "Outcomes"; write here only
+the one-paragraph ambition they serve. -->
 
 ## Non-goals
 <!-- What it deliberately does not do. -->

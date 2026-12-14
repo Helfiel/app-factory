@@ -5,7 +5,9 @@ description: Create or revise an HTML mockup for the next screen or flow, iterat
 
 # Mockup loop (D-015)
 
-1. **Check timing.** Only mock screens of the next one or two epics in the work order. If the
+1. **Check timing.** Only mock screens of the `now` release (and, at low fidelity, `next`).
+   One page per journey of the story map: the page grows release by release, each epic adding
+   its part and its `data-ac` markers. If the
    owner asks for a later one, say so and offer a low-fidelity sketch instead.
 2. **Write the fragment** `docs/design/mockups/src/<page>.html`:
    - header comment: `title:`, `epic: E<NN>`, `status: live`

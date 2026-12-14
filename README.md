@@ -32,10 +32,13 @@ procedures (skills) and enforcement (hooks) live in the plugin.
 
 ## Roadmap and requirements
 
+- `template/docs/product/story-map.md`: outcomes, user journeys (one mockup page each) and
+  releases with Now/Next/Later horizons; an epic is one journey x release cell ([D-016]).
 - `template/docs/epics/_TEMPLATE.md`: one file per epic, status only in its front matter.
-- `template/tools/roadmap/build-roadmap.mjs`: generates `docs/ROADMAP.md`; `--check` also fails
-  on untraced acceptance criteria.
-- `template/.claude/rules/20-planning.md`, skills `/af-harness:spec` and `/af-harness:epic`,
+- `template/tools/roadmap/build-roadmap.mjs`: generates `docs/ROADMAP.md` (story-map matrix,
+  dependency graph, work order); `--check` also fails on untraced acceptance criteria and on
+  epics outside the story map's rules.
+- `template/.claude/rules/20-planning.md`, skills `/af-harness:roadmap`, `/af-harness:spec` and `/af-harness:epic`,
   agent `af-harness:spec-reviewer`.
 
 ## Install the harness

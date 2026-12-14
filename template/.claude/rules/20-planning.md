@@ -6,6 +6,12 @@ paths:
 ---
 # Roadmap and requirements (managed by app-factory)
 
+- The plan is the story map `docs/product/story-map.md` (D-016): outcomes, journeys (columns,
+  one mockup page each), releases (rows) with horizons `done`/`now`/`next`/`later`. Build and
+  re-plan it with `/af-harness:roadmap`, at every release exit.
+- An epic is one cell: front matter `journey: J<n>` and `release: R<n>`. Epics exist only for
+  `now` and `next` releases; `later` ideas are backlog lines without a number. Only `now` epics
+  are `ready`/`in-progress`, have full criteria and live mockups.
 - One file per epic: `docs/epics/E<NN>-<slug>.md`, from `docs/epics/_TEMPLATE.md`. The id is
   permanent; cancelled numbers are retired, never reused.
 - Status lives only in the epic front matter: `proposed`, `ready`, `in-progress`, `done`,
