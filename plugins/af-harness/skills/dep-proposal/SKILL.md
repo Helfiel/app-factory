@@ -1,6 +1,6 @@
 ---
 name: dep-proposal
-description: Propose a new dependency, library, tool or service before installing it. Use whenever a task seems to need a package or tool not already in the repo's stack allowlist.
+description: Propose a new dependency, library or service before installing it.
 effort: medium
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ui-review
-description: Conformance gate for a UI slice against the base UI rules, the brand parameters and the page mockup. Use before declaring any screen, component or UI change done.
+description: Gate a UI slice against base rules, brand parameters and mockup before calling it done.
 effort: medium
 ---
 

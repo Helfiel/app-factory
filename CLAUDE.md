@@ -16,3 +16,5 @@ project template, shared config packages and the UI registry. See `README.md` fo
   (VS Code) and Linux (cloud sessions). No bash or PowerShell in the harness.
 - Every change to a skill, rule or hook bumps `plugins/af-harness/.claude-plugin/plugin.json`
   `version` (semver) so consumers receive the update.
+- Every change to `template/.claude/rules/` bumps the number in `template/.claude/rules/.af-version`
+  (D-030), so `/af-harness:status` can flag outdated repo rules.

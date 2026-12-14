@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Onboarding wizard for a new project - defines scope, brand identity, UX/UI parameters and the first story map before any feature work. Use when docs/product/brief.md or docs/design/brand.json has status draft, when starting a new project from app-factory, or when the owner asks to (re)define brand or UX.
+description: Onboarding wizard: scope, brand, UX/UI parameters, story map. Use when setup docs are draft.
 effort: medium
 ---
 

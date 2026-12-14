@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: Build or re-plan the product story map (outcomes, user journeys, releases with Now/Next/Later horizons) and derive the epics from it. Use when asked to plan or re-plan the roadmap, decide what comes next, close a release, add a big feature idea, or when docs/product/story-map.md is still a draft.
+description: Build or re-plan the story map (outcomes, journeys, releases) and derive epics.
 effort: high
 ---
 

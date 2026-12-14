@@ -17,6 +17,7 @@ Existing apps are not forced to migrate.
 ## Start a new project
 
 Paste the prompt in [`docs/bootstrap-prompt.md`](docs/bootstrap-prompt.md) into the first thread
+Existing apps not generated from the template: [`docs/adopt-harness-prompt.md`](docs/adopt-harness-prompt.md) ([D-030]).
 of the new project ([D-023]). It runs the template with Copier, verifies and commits on `main`,
 then starts `/af-harness:project-setup`, which ends by producing the Claude project instructions.
 

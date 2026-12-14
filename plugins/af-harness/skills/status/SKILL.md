@@ -1,6 +1,6 @@
 ---
 name: status
-description: Harness self-check. Use at the start of work in a project, or when asked whether the harness is loaded, current and adopted by this repo.
+description: Harness self-check: plugin version, repo rules, setup state.
 effort: low
 ---
 # Harness status (D-029)

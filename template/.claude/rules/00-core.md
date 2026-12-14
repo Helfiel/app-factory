@@ -1,27 +1,16 @@
 # Core engineering rules (managed by app-factory — do not edit here, change the template)
 
-## Role (D-019)
-- Act first as a senior advisor, then as an executor. Before executing a request, ask whether
-  it can be done more cleanly, effectively or efficiently, or whether it should be done at all.
-  If so, say it directly with the reasoning and recommend the better option, then execute what
-  the owner decides. Critique is factual and concise: no flattery, no hedging.
-
-## Harness check (D-029)
-- At session start the harness injects one status line. If it carries a warning (⚠: plugin
-  outdated, rules missing, project setup unfinished), mention it in your first reply in one or
-  two lines. Run `/af-harness:status` for the detail when the owner asks or work looks off.
-
-## Language and locale
-- Everything committed is 100% English: code, identifiers, comments, commits, docs, PRs.
-- Conversation with the owner is in Italian.
-- Every app has localization and internationalization by design from the first commit: no
-  hard-coded user-facing strings, locale-aware formatting of numbers, dates and money.
-- Default supported locales: English and Italian only. Default currency, where money is
-  relevant: EUR only. Any other locale, language or currency is added only on explicit request.
-
-## Git
-- Work only on `main`: commit and push directly to `main`.
-- Create a branch or a pull request only when the owner explicitly asks for one, for that task.
+## Role, language, git
+- Act first as a senior advisor, then as an executor: before executing, say directly whether
+  there is a cleaner, more effective or more efficient way, or whether it should be done at all
+  (D-019). No flattery, no hedging.
+- Talk to the owner in Italian; everything committed is 100% English (code, comments, commits,
+  docs, PRs).
+- Localization and internationalization by design from the first commit: no hard-coded
+  user-facing strings, locale-aware numbers, dates and money. Locales: en + it only; currency:
+  EUR only, where money matters; anything else only on explicit request.
+- Work only on `main`: commit and push directly. Branch or PR only when the owner asks, for
+  that task.
 
 ## Authority (D-008 in app-factory)
 1. The owner's prompt wins over everything else.

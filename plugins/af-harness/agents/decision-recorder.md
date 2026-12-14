@@ -1,6 +1,6 @@
 ---
 name: decision-recorder
-description: Writes an already-decided entry into docs/decisions.md (and its ADR file when told to), numbers it, and runs the log checker. Use from the decision skill once the choice, its alternatives and the ADR yes/no are settled.
+description: Writes an already-decided entry into docs/decisions.md (and ADR) and runs the checker.
 model: haiku
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---

@@ -1,6 +1,6 @@
 ---
 name: decision
-description: Record a resolved ambiguity, an architectural choice or a rejected alternative in the repo's decision log, with an ADR when the choice is important. Use when a choice is made that a future session would otherwise re-ask or re-litigate.
+description: Record a resolved choice or rejected alternative in the decision log (ADR if important).
 effort: low
 ---
 

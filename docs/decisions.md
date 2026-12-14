@@ -324,3 +324,17 @@
   rule 00-core and the project instructions tell the orchestrator to surface warnings and run
   `/af-harness:status`.
 - **Limit:** a project that never loaded the plugin shows nothing; that absence is the signal.
+
+## [D-030] Adopt the harness in existing apps with one generic prompt
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** Four apps predate the template and cannot use `copier update`; per-app prompts
+  would duplicate each other. Always-on context also had to shrink.
+- **Decision:** `docs/adopt-harness-prompt.md` is the single adoption prompt (detect, keep/adapt/drop
+  table approved by the owner, copy rules and tools, single decision log, project context).
+  Rules carry a version marker `.claude/rules/.af-version` (bump it on every rules change);
+  `/af-harness:status` warns when the repo's marker is older than main's. Always-on cuts: Role,
+  language and git compressed in 00-core (Authority kept), the harness-check rule removed (the hook
+  text carries it), descriptions shortened, a healthy status line goes to the owner only
+  (`systemMessage`), not into the context.
+- **Alternatives rejected:** one prompt per app (duplication); marker = plugin version (noisy:
+  most plugin changes do not touch rules).

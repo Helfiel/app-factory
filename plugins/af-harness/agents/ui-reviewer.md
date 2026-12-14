@@ -1,6 +1,6 @@
 ---
 name: ui-reviewer
-description: Reviews a changed screen against the page mockup, the brand parameters and the base UI rules, using the code and the screenshots it is given. Use from the ui-review skill after the screenshots exist.
+description: Reviews a changed screen against mockup, brand parameters and UI rules.
 model: sonnet
 effort: medium
 tools: Read, Grep, Glob, Bash

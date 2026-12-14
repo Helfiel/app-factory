@@ -1,6 +1,6 @@
 ---
 name: font-verifier
-description: Verifies candidate Google Fonts families for a project (licence, tabular figures, Italian characters, weights) by running the font checker. Use during project setup typography, before proposing font pairs.
+description: Verifies candidate Google Fonts (licence, tabular figures, Italian glyphs, weights) with check-font.
 model: haiku
 tools: Bash, Read
 ---

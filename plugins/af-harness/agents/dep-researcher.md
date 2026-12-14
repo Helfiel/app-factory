@@ -1,6 +1,6 @@
 ---
 name: dep-researcher
-description: Gathers verified facts about a candidate package or tool (current version, licence, maintenance, size, alternatives) with a source for each fact. Use from the dep-proposal skill before writing the proposal.
+description: Gathers sourced facts about a candidate package: version, licence, maintenance, alternatives.
 model: haiku
 tools: Read, Grep, Glob, WebFetch, WebSearch
 ---

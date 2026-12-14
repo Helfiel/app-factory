@@ -1,6 +1,6 @@
 ---
 name: bugfix
-description: Five-step root-cause lifecycle for any non-trivial bug. Use when asked to fix, debug or investigate a bug, an error, a wrong figure or a regression.
+description: Root-cause lifecycle for any non-trivial bug, error, wrong figure or regression.
 effort: high
 ---
 

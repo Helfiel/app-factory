@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Write or revise an epic specification (outcome, scope, EARS acceptance criteria, slices) and take it from proposed to ready. Use when asked to plan, specify, write requirements or acceptance criteria, or add an item to the roadmap.
+description: Write or revise an epic spec and take it from proposed to ready.
 effort: high
 ---
 

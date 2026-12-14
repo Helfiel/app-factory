@@ -63,7 +63,9 @@ export function summarize(f) {
     lines.push("repo layer: not adopted (no .claude/rules/00-core.md): plugin skills and hooks only");
   } else {
     const missing = EXPECTED_RULES.filter((r) => !f.rules.includes(r));
-    if (missing.length) warnings.push(`managed rules missing: ${missing.join(", ")}. Run \`copier update\`.`);
+    if (missing.length) warnings.push(`managed rules missing: ${missing.join(", ")}. Run \`copier update\` (or the adoption prompt for non-Copier repos).`);
+    if (f.rulesVersion == null) warnings.push("rules have no .claude/rules/.af-version marker: re-adopt them (docs/adopt-harness-prompt.md).");
+    else if (f.latest?.rulesVersion && Number(f.rulesVersion) < Number(f.latest.rulesVersion)) warnings.push(`repo rules are outdated (${f.rulesVersion}, main has ${f.latest.rulesVersion}): run \`copier update\` or the adoption prompt again.`);
     if (f.copier?.commit) lines.push(`template ${f.copier.commit}${f.templateMoved ? " (main has moved: run `copier update --pretend` to see changes)" : ""}`);
     else warnings.push("no .copier-answers.yml: the repo cannot receive template updates");
   }
@@ -85,7 +87,9 @@ function latestFromFactory(timeout) {
   try {
     const version = JSON.parse(Buffer.from(raw, "base64").toString("utf8")).version;
     const sha = gh(["api", `repos/${FACTORY_REPO}/commits/main`, "-q", ".sha"], timeout);
-    return { version, sha, checkedAt: Date.now() };
+    const rv = gh(["api", `repos/${FACTORY_REPO}/contents/template/.claude/rules/.af-version`, "-q", ".content"], timeout);
+    const rulesVersion = rv ? Buffer.from(rv, "base64").toString("utf8").trim() : null;
+    return { version, sha, rulesVersion, checkedAt: Date.now() };
   } catch {
     return null;
   }
@@ -135,6 +139,7 @@ export function gather({ brief }) {
     version,
     latest,
     hasRulesDir: rules.includes("00-core.md"),
+    rulesVersion: read(".claude/rules/.af-version")?.trim() ?? null,
     rules,
     copier,
     templateMoved: Boolean(copier?.commit && latest?.sha && !latest.sha.startsWith(copier.commit)),
@@ -149,7 +154,7 @@ export function gather({ brief }) {
 
 function main() {
   const brief = process.argv.includes("--brief");
-  if (brief) {
+  if (brief && !process.stdin.isTTY) {
     try {
       process.stdin.resume();
       readFileSync(0); // drain the hook input; its content is not needed
@@ -163,8 +168,9 @@ function main() {
     return;
   }
   const line = `${warnings.length ? "⚠ " : ""}${lines.join("; ")}${warnings.length ? ` | ${warnings.join(" | ")}` : ""}`;
-  const out = { hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: warnings.length ? `${line}\nTell the owner about this warning in your first reply, in one or two lines, in Italian.` : line } };
-  if (warnings.length) out.systemMessage = line;
+  // Healthy: shown to the owner only (no context tokens). Warnings: also injected for Claude.
+  const out = { systemMessage: line };
+  if (warnings.length) out.hookSpecificOutput = { hookEventName: "SessionStart", additionalContext: `${line}\nTell the owner about this warning in your first reply, in one or two lines, in Italian.` };
   console.log(JSON.stringify(out));
 }
 

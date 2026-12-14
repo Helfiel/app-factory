@@ -1,6 +1,6 @@
 ---
 name: epic
-description: Start, implement and close an epic or feature against its spec. Use when asked to work on an epic, a spec, a roadmap item or a new feature.
+description: Start, implement and close an epic or feature against its spec.
 effort: medium
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: sibling-auditor
-description: Finds other places in the repo with the same or a structurally similar pattern as a bug's root cause (step 2 of the bugfix lifecycle). Use after the root cause is known.
+description: Finds other places with the same pattern as a bug root cause.
 model: sonnet
 effort: medium
 tools: Read, Grep, Glob, Bash
