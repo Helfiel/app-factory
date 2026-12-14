@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand and UX parameters (app-factory)",
+  "type": "object",
+  "required": ["status", "identity", "projectType", "accent", "neutrals", "statusColors", "typography", "shape", "density", "theme", "platform"],
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "pair": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": { "light": { "$ref": "#/$defs/hex" }, "dark": { "$ref": "#/$defs/hex" } }
+    },
+    "neutralSet": {
+      "type": "object",
+      "required": ["background", "surface", "raised", "border", "borderStrong", "text", "textMuted"],
+      "additionalProperties": { "$ref": "#/$defs/hex" }
+    },
+    "i18n": { "type": "object", "required": ["en", "it"], "properties": { "en": { "type": "string" }, "it": { "type": "string" } } }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "status": { "enum": ["draft", "approved"], "description": "draft blocks feature work until /af-harness:project-setup completes" },
+    "identity": {
+      "type": "object",
+      "required": ["name", "tagline", "tone"],
+      "properties": {
+        "name": { "type": "string" },
+        "tagline": { "$ref": "#/$defs/i18n" },
+        "tone": { "type": "string", "description": "e.g. factual, warm, playful; examples go in DESIGN.md" },
+        "logo": { "type": "string", "description": "path to the logo source" }
+      }
+    },
+    "projectType": { "enum": ["data-dense-tool", "insight-instrument", "content-catalog", "workflow-forms", "other"] },
+    "accent": {
+      "type": "object",
+      "required": ["role", "light", "dark", "onAccent"],
+      "properties": {
+        "role": { "enum": ["interactive", "signature"], "description": "interactive: buttons/links/focus/selection only. signature: reserved for the signature data element" },
+        "light": { "$ref": "#/$defs/hex" },
+        "dark": { "$ref": "#/$defs/hex" },
+        "onAccent": { "$ref": "#/$defs/pair" },
+        "signatureElement": { "type": "string", "description": "required when role is signature: what the accent marks" }
+      }
+    },
+    "secondaryAccent": { "$ref": "#/$defs/pair" },
+    "neutrals": {
+      "type": "object",
+      "required": ["preset", "light", "dark"],
+      "properties": {
+        "preset": { "enum": ["neutral", "cool", "warm"] },
+        "light": { "$ref": "#/$defs/neutralSet" },
+        "dark": { "$ref": "#/$defs/neutralSet" }
+      }
+    },
+    "statusColors": {
+      "type": "object",
+      "required": ["negative", "warning", "positive"],
+      "properties": {
+        "negative": { "$ref": "#/$defs/pair" },
+        "warning": { "$ref": "#/$defs/pair" },
+        "positive": { "$ref": "#/$defs/pair" }
+      }
+    },
+    "domainStates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "meaning", "color"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "label": { "$ref": "#/$defs/i18n" },
+          "meaning": { "type": "string" },
+          "color": { "$ref": "#/$defs/pair" }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["display", "data"],
+      "properties": {
+        "display": { "type": "string", "description": "headings, hero figure, wordmark" },
+        "data": { "type": "string", "description": "body, tables, numbers; must have tabular figures" }
+      }
+    },
+    "shape": { "enum": ["sharp", "soft"] },
+    "density": { "enum": ["compact", "comfortable"] },
+    "theme": { "type": "object", "properties": { "default": { "enum": ["system", "dark", "light"] } } },
+    "platform": {
+      "type": "object",
+      "required": ["primary", "devices", "pwa"],
+      "properties": {
+        "primary": { "enum": ["desktop", "mobile"] },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "width", "height"],
+            "properties": { "name": { "type": "string" }, "width": { "type": "integer" }, "height": { "type": "integer" } }
+          }
+        },
+        "pwa": { "type": "boolean" }
+      }
+    },
+    "antiPatterns": { "type": "array", "items": { "type": "string" } },
+    "forbiddenIcons": { "type": "array", "items": { "type": "string" } }
+  }
+}

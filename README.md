@@ -18,6 +18,15 @@ Why rules are not in the plugin: Claude Code does not load a `CLAUDE.md` from a 
 always-on principles live in each repo's `.claude/rules/` (copied by the template), while
 procedures (skills) and enforcement (hooks) live in the plugin.
 
+## Design baseline and onboarding
+
+- `template/.claude/rules/10-ui.md`: base UI/UX rules (loaded only when UI files are touched).
+- `template/.claude/rules/05-project-setup.md`: blocks feature work until setup is done.
+- `template/docs/product/brief.md`, `template/docs/design/brand.json` (+ schema), `DESIGN.md`:
+  what `/af-harness:project-setup` fills in (scope → brand → UX).
+- `template/tools/design/build-tokens.mjs`: `brand.json` → Tailwind 4 tokens, WCAG contrast check.
+- `/af-harness:ui-review`: conformance gate for every UI slice.
+
 ## Install the harness
 
 Once, on the claude.ai account: claude.ai/customize/plugins → add marketplace
@@ -44,6 +53,6 @@ Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns"
 ## Tests
 
 ```
-node --test "plugins/af-harness/tests/*.test.mjs"
+node --test "tests/*.test.mjs" "plugins/af-harness/tests/*.test.mjs"
 claude plugin validate .
 ```

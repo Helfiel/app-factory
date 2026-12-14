@@ -1,0 +1,53 @@
+{
+  "$schema": "./brand.schema.json",
+  "status": "draft",
+  "identity": {
+    "name": "",
+    "tagline": { "en": "", "it": "" },
+    "tone": "factual"
+  },
+  "projectType": "data-dense-tool",
+  "accent": {
+    "role": "interactive",
+    "light": "#0B6F63",
+    "dark": "#3CCFB4",
+    "onAccent": { "light": "#FFFFFF", "dark": "#0E0F10" }
+  },
+  "neutrals": {
+    "preset": "neutral",
+    "light": {
+      "background": "#F6F6F5",
+      "surface": "#FFFFFF",
+      "raised": "#EEEEEC",
+      "border": "#D6D7D9",
+      "borderStrong": "#80838A",
+      "text": "#17181A",
+      "textMuted": "#5B5E64"
+    },
+    "dark": {
+      "background": "#141516",
+      "surface": "#1C1D1F",
+      "raised": "#252629",
+      "border": "#34363A",
+      "borderStrong": "#7A7D83",
+      "text": "#ECEDEE",
+      "textMuted": "#9DA0A6"
+    }
+  },
+  "statusColors": {
+    "negative": { "light": "#B42318", "dark": "#F2766B" },
+    "warning": { "light": "#8A5A00", "dark": "#E8B04A" },
+    "positive": { "light": "#166F46", "dark": "#5CC98A" }
+  },
+  "domainStates": [],
+  "typography": {
+    "display": "",
+    "data": ""
+  },
+  "shape": "soft",
+  "density": "comfortable",
+  "theme": { "default": "system" },
+  "platform": { "primary": "desktop", "devices": [], "pwa": true },
+  "antiPatterns": [],
+  "forbiddenIcons": []
+}

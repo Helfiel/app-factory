@@ -1,0 +1,69 @@
+---
+name: project-setup
+description: Onboarding wizard for a new project - defines scope, brand identity and UX/UI parameters before any feature work. Use when docs/product/brief.md or docs/design/brand.json has status draft, when starting a new project from app-factory, or when the owner asks to (re)define brand or UX.
+---
+
+# Project setup wizard
+
+Goal: fill `docs/product/brief.md`, `docs/design/brand.json` and `docs/design/DESIGN.md`,
+generate the tokens and record the choices, in three phases and in this order. Ask in small
+batches (max 3-4 questions per turn), always with options and a recommendation, in Italian.
+Write each answer into the files as soon as it is given, so a pause loses nothing.
+
+## Phase 1 - Scope (`brief.md`)
+1. Purpose in one sentence; who uses it, how often, on which device, in which moment.
+2. 3-5 measurable goals; explicit non-goals.
+3. Domain: key concepts, data sources, sensitive data, regulatory constraints.
+4. Locales and currency: default English + Italian and EUR. Add others only if the owner
+   names them.
+5. Project type, by asking which statement fits best:
+   - "Users work through lots of data: tables, filters, corrections" → `data-dense-tool`
+   - "The product revolves around one figure or signal that users come back to read"
+     → `insight-instrument`
+   - "Users browse and discover items: places, products, articles" → `content-catalog`
+   - "Users complete tasks and forms step by step" → `workflow-forms`
+   - none fits → `other`, and ask for a reference product
+
+## Phase 2 - Brand identity (`brand.json`)
+Defaults by project type (propose them, the owner decides):
+
+| Type | Accent role | Density | Primary platform |
+|---|---|---|---|
+| data-dense-tool | interactive | compact | desktop |
+| insight-instrument | signature | comfortable | mobile |
+| content-catalog | interactive | comfortable | mobile |
+| workflow-forms | interactive | comfortable | desktop |
+
+1. Name, tagline (en and it), tone of voice: write 3 "yes" and 3 "no" example sentences into
+   `DESIGN.md` and confirm them.
+2. Accent role: confirm `interactive` or `signature`. If signature, name the element it
+   marks (`accent.signatureElement`); interactive elements then use a neutral or secondary.
+3. Accent colour: propose 3 candidate pairs (light/dark), chosen so the hue differs from the
+   status colours (red, amber, green) unless the owner wants otherwise. Compute contrast with
+   `node tools/design/build-tokens.mjs --check` on a scratch copy and show the numbers. Build a
+   comparison mockup `docs/design/mockups/brand-options.html` (light and dark, buttons, links,
+   focus ring, a data table, a chart) so the owner chooses by looking.
+4. Neutral temperature: `neutral`, `cool` or `warm`; keep the calibrated defaults unless the
+   owner wants a temperature change, then re-check contrast.
+5. Typography: two families, `display` and `data`. Always chosen here, never Inter or Roboto
+   alone. Suggest three pairs and verify today, on the font's source, the licence (OFL or
+   similar) and native tabular figures before proposing: e.g. Space Grotesk + IBM Plex Sans
+   (technical), Manrope + Source Sans 3 (calm), Bricolage Grotesque + Public Sans (warmer).
+6. Shape (`sharp` 2/4 px or `soft` 4/8 px), density.
+7. Brand-specific anti-patterns and forbidden icons.
+
+## Phase 3 - UX/UI parameters
+1. Platforms: desktop and mobile are always both supported; ask which is primary and the
+   concrete devices to test (name and CSS viewport). PWA yes/no.
+2. Theme: default `system`, both themes first-class (change only on explicit request).
+3. Landing hierarchy: the hero figure and the fixed order of blocks → `DESIGN.md`.
+4. Domain states and colours (e.g. simulated, estimated, confidence, granularity): key,
+   en/it label, meaning, colour pair → `brand.json` `domainStates`; meaning → `DESIGN.md`.
+5. Any override of the base UI rules (`.claude/rules/10-ui.md`) → `DESIGN.md` "Overrides".
+
+## Finish
+1. `node tools/design/build-tokens.mjs` must pass (contrast) and write the tokens.
+2. Record one `docs/decisions.md` entry per major choice (project type, accent and role,
+   typography, primary platform, each override) via `/af-harness:decision`.
+3. Set `status` to `approved` in `brief.md` and `brand.json` only after the owner confirms
+   the summary. Commit on `main`.

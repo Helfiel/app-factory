@@ -72,3 +72,34 @@
   Claude asks the owner and records the answer as a decision. Reversible, local work is done
   and reported; new dependencies, document conflicts, ambiguous specs, architectural choices
   and irreversible or production actions require asking first.
+
+## [D-009] Default design baseline and override precedence
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** Clivans and Exavo share most UI rules (tokens as single source, calibrated
+  light/dark pairs, accent separate from status, mandatory states, explainable figures,
+  mockups first, WCAG AA) and differ on accent role, default theme, platform and fonts.
+- **Decision:** The shared rules ship as `template/.claude/rules/10-ui.md`. Defaults:
+  accent role chosen per project by the setup wizard according to project type
+  (`interactive` or `signature`); theme follows the system with both themes first-class;
+  desktop and mobile always supported, the primary one chosen per project; fonts always
+  chosen at setup (two roles, display and data), from three suggested pairs, never Inter or
+  Roboto alone. A project's `DESIGN.md` "Overrides" section wins over the base, each override
+  with its own decision entry.
+- **Alternatives rejected:** one fixed accent role for all apps (fits either finance tools or
+  insight instruments, not both); a default font pair (homogenises brands).
+
+## [D-010] Brand parameters in `brand.json` with a JSON Schema
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** Claude (delegated by owner)
+- **Decision:** Brand and UX parameters live in `docs/design/brand.json` validated by
+  `brand.schema.json`; `tools/design/build-tokens.mjs` (zero dependencies) generates Tailwind 4
+  tokens and fails on WCAG contrast violations. Type scale, spacing and contrast thresholds
+  are fixed in the generator, not parameters.
+- **Alternatives rejected:** YAML (needs a parser dependency in every project); parameters
+  only in prose (cannot be checked or turned into tokens).
+
+## [D-011] Onboarding gate for new projects
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** New projects start with `brief.md` and `brand.json` in `status: draft`. An
+  always-on rule (`05-project-setup.md`) makes Claude run `/af-harness:project-setup` (scope,
+  then brand identity, then UX/UI) before any other work. Implemented as a rule, not a hook,
+  so it works in VS Code, cloud sessions and project threads alike.
