@@ -5,7 +5,7 @@ template, shared configuration and UI building blocks. Status: **draft, harness 
 
 | Layer | Folder | Distributed by | Updated in consumer repos by |
 |---|---|---|---|
-| Claude harness (skills, hooks, agents) | `plugins/af-harness/` | Claude Code plugin marketplace (`.claude-plugin/marketplace.json`) | automatic plugin update |
+| Claude harness (skills, hooks, agents) | `plugins/af-harness/` | Claude Code plugin marketplace, enabled on the claude.ai account (reaches VS Code and cloud) | plugin version bump |
 | Base agent rules (`.claude/rules/`) | `template/.claude/rules/` | Copier template | `copier update` |
 | Project template (CI, Docker, docs skeleton) | `template/` | Copier | `copier update` |
 | Config packages (tsconfig, eslint, prettier, vitest) | `packages/` (planned) | GitHub Packages | Renovate |
@@ -18,22 +18,13 @@ Why rules are not in the plugin: Claude Code does not load a `CLAUDE.md` from a 
 always-on principles live in each repo's `.claude/rules/` (copied by the template), while
 procedures (skills) and enforcement (hooks) live in the plugin.
 
-## Install the harness in a repo
+## Install the harness
 
-```
-/plugin install af-harness --marketplace Helfiel/app-factory
-```
+Once, on the claude.ai account: claude.ai/customize/plugins → add marketplace
+`Helfiel/app-factory` → enable `af-harness`. It then loads in cloud sessions and syncs to
+local terminal and VS Code sessions (`af-harness@synced`). Rationale: `docs/decisions.md` [D-006].
 
-Or declare it in the repo's `.claude/settings.json` so every session gets it:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "helfiel-app-factory": { "source": { "source": "github", "repo": "Helfiel/app-factory" } }
-  },
-  "enabledPlugins": { "af-harness@helfiel-app-factory": true }
-}
-```
+Local-only alternative: `/plugin install af-harness --marketplace Helfiel/app-factory`.
 
 Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns": ["data/raw/**"] }`.
 

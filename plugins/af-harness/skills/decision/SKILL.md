@@ -5,8 +5,9 @@ description: Record a resolved ambiguity, an architectural choice or a rejected 
 
 # Recording a decision
 
-1. Find the repo's decision log (path in its CLAUDE.md WRITE routing table).
-2. Append one entry with the next free ID:
+1. The decision log is `docs/decisions.md` (one file per repo, numbered entries). Create it
+   with a `# Decisions` heading if it does not exist.
+2. Append one entry, heading `## [D-NNN] <title>`, with the next free number:
    - **ID and date** · **Status** (accepted / superseded by D-xxx)
    - **Context**: the question, in 1–3 lines
    - **Decision**: what was chosen

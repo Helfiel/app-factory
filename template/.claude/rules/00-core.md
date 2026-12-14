@@ -1,8 +1,16 @@
 # Core engineering rules (managed by app-factory — do not edit here, change the template)
 
-## Language
-- Everything committed is in English: code, identifiers, comments, commits, docs, PRs.
-- Conversation with the owner is in Italian. UI language is decided per app in its CLAUDE.md.
+## Language and locale
+- Everything committed is 100% English: code, identifiers, comments, commits, docs, PRs.
+- Conversation with the owner is in Italian.
+- Every app has localization and internationalization by design from the first commit: no
+  hard-coded user-facing strings, locale-aware formatting of numbers, dates and money.
+- Default supported locales: English and Italian only. Default currency, where money is
+  relevant: EUR only. Any other locale, language or currency is added only on explicit request.
+
+## Git
+- Work only on `main`: commit and push directly to `main`.
+- Create a branch or a pull request only when the owner explicitly asks for one, for that task.
 
 ## When to act, when to ask
 - Reversible and local (edit files, run tests, create a branch): do it, then say what you did.
@@ -19,6 +27,11 @@
 - Money is never a float: integer minor units or decimal types only.
 - No magic values: constants and domain parameters live in the repo's constants/config module.
   If a needed parameter is missing, ask; do not invent a plausible default.
+
+## Decisions
+- Every resolved ambiguity, architectural choice or rejected alternative is recorded in
+  `docs/decisions.md` as a numbered entry (`[D-NNN]`) via `/af-harness:decision`. Never
+  re-litigate an accepted decision; supersede it with a new entry.
 
 ## Secrets
 - Never commit keys, tokens, `.env` files, real dumps or personal data. Only variable names in
