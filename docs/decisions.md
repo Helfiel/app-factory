@@ -63,3 +63,12 @@
 - **Alternatives rejected:** blocking lint/typecheck on every edit (slow, interrupts multi-file
   changes mid-way); warnings only (ignored under pressure); bash/PowerShell scripts (not
   portable between VS Code on Windows and cloud on Linux).
+
+## [D-008] Authority order and autonomy
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** Claude works with a high level of autonomy, but always in this order:
+  (1) the owner's prompt; (2) the repo documentation, which yields only when the prompt
+  explicitly overrides it. When a conflict between prompt and documentation is uncertain,
+  Claude asks the owner and records the answer as a decision. Reversible, local work is done
+  and reported; new dependencies, document conflicts, ambiguous specs, architectural choices
+  and irreversible or production actions require asking first.

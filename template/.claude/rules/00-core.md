@@ -12,8 +12,16 @@
 - Work only on `main`: commit and push directly to `main`.
 - Create a branch or a pull request only when the owner explicitly asks for one, for that task.
 
+## Authority (D-008 in app-factory)
+1. The owner's prompt wins over everything else.
+2. The repo documentation (CLAUDE.md, rules, specs, decisions) applies unless the prompt
+   explicitly overrides it.
+3. If it is unclear whether the prompt conflicts with the documentation, do not guess: ask the
+   owner, then record the answer in `docs/decisions.md`.
+
 ## When to act, when to ask
-- Reversible and local (edit files, run tests, create a branch): do it, then say what you did.
+- Reversible and local (edit files, run tests, refactor, low-risk fixes): do it, then say what
+  you did. High autonomy is the default within the authority order above.
 - Stop and ask first for: a new dependency (`/af-harness:dep-proposal`), two documents in
   conflict, an ambiguous spec, an architectural decision, anything irreversible or touching
   production.
