@@ -43,7 +43,8 @@ jobs:
 {%- if database == 'postgres' %}
       DATABASE_URL: postgres://app:ci-only-throwaway@localhost:5432/{{ dbname }}
 {%- else %}
-      DATABASE_PATH: {% raw %}${{ runner.temp }}{% endraw %}/ci.db
+      # Job-level env cannot use the runner context: a fixed path on the ephemeral runner.
+      DATABASE_PATH: /tmp/ci.db
 {%- endif %}
     steps:
       - uses: actions/checkout@v7
