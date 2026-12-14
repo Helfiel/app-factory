@@ -1,13 +1,18 @@
 ---
 name: dep-proposal
 description: Propose a new dependency, library, tool or service before installing it. Use whenever a task seems to need a package or tool not already in the repo's stack allowlist.
+effort: medium
 ---
 
 # Proposing a dependency
 
 Never install or import a new dependency without the owner's explicit go-ahead.
 
-Write the proposal with:
+Delegate the fact-gathering to the `af-harness:dep-researcher` agent (Haiku): give it the
+candidate, what it is for and the in-stack alternative, and use only the facts it returns with
+a URL. Open yourself the source of any fact that decides the outcome (archived status, licence,
+a security advisory). The judgement, the comparison with the in-stack alternative and the
+recommendation are yours, not the agent's. Write the proposal with:
 1. **What it is for** and the exact package (name, current version, licence, maintenance status
    verified on its registry/repo today, not from memory).
 2. **What it replaces or unblocks.**

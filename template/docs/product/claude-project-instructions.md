@@ -31,5 +31,6 @@ relevant; anything else only on explicit request.
 Harness: the af-harness plugin is enabled. If docs/product/brief.md, docs/design/brand.json or
 docs/product/story-map.md has status draft, run /af-harness:project-setup before any other
 work. Plan with /af-harness:roadmap, specify with /af-harness:spec, build with /af-harness:epic,
-record decisions with /af-harness:decision.
+record decisions with /af-harness:decision. At the start of each work session run
+/af-harness:status and report to the owner only the problems it shows.
 ```

@@ -1,11 +1,15 @@
 ---
 name: ui-review
 description: Conformance gate for a UI slice against the base UI rules, the brand parameters and the page mockup. Use before declaring any screen, component or UI change done.
+effort: medium
 ---
 
 # UI review gate
 
-Run every check; report each as pass/fail with evidence. A fail is fixed or explicitly
+Run every check; report each as pass/fail with evidence. Do steps 1 and 7 yourself (they run
+the tools and the app); then give the changed files, the mockup path and the screenshot paths to
+the `af-harness:ui-reviewer` agent (Sonnet) for the remaining checks, and verify any fail it
+reports before acting on it (D-028). Report each as pass/fail with evidence. A fail is fixed or explicitly
 accepted by the owner (then recorded as an override with a decision).
 
 1. **Tokens:** `node tools/design/build-tokens.mjs --check` passes (contrast and generated file

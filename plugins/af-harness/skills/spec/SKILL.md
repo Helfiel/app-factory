@@ -1,6 +1,7 @@
 ---
 name: spec
 description: Write or revise an epic specification (outcome, scope, EARS acceptance criteria, slices) and take it from proposed to ready. Use when asked to plan, specify, write requirements or acceptance criteria, or add an item to the roadmap.
+effort: high
 ---
 
 # Writing an epic spec
@@ -31,6 +32,6 @@ description: Write or revise an epic specification (outcome, scope, EARS accepta
    5. No implementation detail in the spec (no file names, libraries, algorithms unless they
       are the requirement).
    6. Terminology consistent with the glossary/brief.
-6. **Fresh-context review:** run the `spec-reviewer` agent on the file and address its findings.
+6. **Fresh-context review:** run the `af-harness:spec-reviewer` agent (Opus) on the file and address its findings.
 7. Set `status: ready` only when 5 and 6 are clean and the epic's release is `now`; record any choice made on the way via
    `/af-harness:decision`; run `node tools/roadmap/build-roadmap.mjs`; commit on `main`.

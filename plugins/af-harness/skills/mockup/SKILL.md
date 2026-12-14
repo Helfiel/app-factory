@@ -1,6 +1,7 @@
 ---
 name: mockup
 description: Create or revise an HTML mockup for the next screen or flow, iterate on it with the owner, and keep it aligned with the epic's acceptance criteria. Use when a screen has no mockup, when the owner wants to see or change a layout, or before building UI.
+effort: medium
 ---
 
 # Mockup loop (D-015)

@@ -1,6 +1,7 @@
 ---
 name: bugfix
 description: Five-step root-cause lifecycle for any non-trivial bug. Use when asked to fix, debug or investigate a bug, an error, a wrong figure or a regression.
+effort: high
 ---
 
 # Bug fix lifecycle
@@ -14,7 +15,9 @@ No skipping ahead to the fix. Every non-trivial bug goes through all five steps.
    fallback that masks a failure (a default value, a swallowed `catch`) is itself a bug. Once the
    cause is known, search for the same or a structurally similar pattern elsewhere (other call
    sites of the helper, other routes missing the same check, other bulk paths with the same
-   shape) and list every hit.
+   shape) and list every hit. Delegate the search to the `af-harness:sibling-auditor` agent (Sonnet,
+   read-only) with the root cause, the file and line and the shape of the pattern; check the
+   `same bug` hits yourself before fixing them.
 3. **Plan the fix and its tests together**, before writing the fix: what breaks, what changes,
    and the test that would have caught it. Include a **negative** test where relevant ("an
    untouched field/row is left alone"), because the positive test passes against the bug too.

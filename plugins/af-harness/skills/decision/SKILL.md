@@ -1,6 +1,7 @@
 ---
 name: decision
 description: Record a resolved ambiguity, an architectural choice or a rejected alternative in the repo's decision log, with an ADR when the choice is important. Use when a choice is made that a future session would otherwise re-ask or re-litigate.
+effort: low
 ---
 
 # Recording a decision (D-017)
@@ -9,6 +10,13 @@ description: Record a resolved ambiguity, an architectural choice or a rejected 
 there. Important decisions also get an ADR file with the full reasoning, linked from the entry.
 Read the log first; open an ADR only when you need its reasoning.
 
+0. **You decide, a cheap agent writes (D-028).** The judgement stays here: what was chosen, the
+   alternatives, whether the ADR criterion below is met and the ADR's reasoning. Once those are
+   settled, hand the writing (numbering, the entry, the ADR file, the checker) to the
+   `af-harness:decision-recorder` agent (Haiku) with a complete brief: title, date, decider,
+   status, decision text, alternatives with reasons, `adr: yes|no` plus the ADR sections, and a
+   superseded id if any. Check its result and commit. If the agent is unavailable, do steps 1-5
+   yourself.
 1. **Log entry, always.** Append to `docs/decisions.md` (create it from the template if missing)
    with the next free number, never reused:
    ```

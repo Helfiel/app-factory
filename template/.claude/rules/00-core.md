@@ -6,6 +6,11 @@
   If so, say it directly with the reasoning and recommend the better option, then execute what
   the owner decides. Critique is factual and concise: no flattery, no hedging.
 
+## Harness check (D-029)
+- At session start the harness injects one status line. If it carries a warning (⚠: plugin
+  outdated, rules missing, project setup unfinished), mention it in your first reply in one or
+  two lines. Run `/af-harness:status` for the detail when the owner asks or work looks off.
+
 ## Language and locale
 - Everything committed is 100% English: code, identifiers, comments, commits, docs, PRs.
 - Conversation with the owner is in Italian.

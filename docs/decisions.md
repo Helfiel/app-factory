@@ -297,3 +297,30 @@
   epics list their decisions in `decisions:` and cite `[D-NNN]`.
 - **Alternatives rejected:** keep the OR criterion (ADR noise); impact alone (an ADR with one
   option has no reasoning to record).
+
+## [D-028] Explicit model and effort per agent and skill
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** The harness ran everything on the session model. Mechanical and research work does
+  not need it; judgement work (spec review) does.
+- **Decision:** Plugin agents carry `model`: `spec-reviewer` opus (effort high); `sibling-auditor`
+  and `ui-reviewer` sonnet (effort medium); `font-verifier`, `decision-recorder` and
+  `dep-researcher` haiku (no `effort`: levels are model-dependent and unverified for Haiku).
+  Skills carry `effort` only. The skills `decision` and `dep-proposal` stay inline (they need
+  judgement and dialogue; a skill's `model` applies only when the owner types `/name`, and a
+  forked skill cannot ask questions): the orchestrator decides and recommends, the Haiku agents
+  gather facts or write the entry. The owner chose Haiku for font-verifier, decision and
+  dep-proposal work. Font facts come from `template/tools/design/check-font.mjs`, not from memory.
+- **Limits:** delegation adds a subagent call, so the saving is small; whether plugin agent
+  `model` is honoured in cloud threads is untested.
+- **Alternatives rejected:** `context: fork` skills on Haiku (no dialogue); everything on one model.
+
+## [D-029] Harness self-check
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** The owner cannot otherwise tell whether a project loads the harness, whether it is
+  the latest version, or whether the repo adopted the managed rules.
+- **Decision:** `plugins/af-harness/scripts/status.mjs` reports plugin version vs main (via `gh`,
+  cached 12 h; unknown is never shown as ok), rules present, template commit, draft setup docs
+  and the docs checks. A SessionStart hook injects one line (visible warning only on problems);
+  rule 00-core and the project instructions tell the orchestrator to surface warnings and run
+  `/af-harness:status`.
+- **Limit:** a project that never loaded the plugin shows nothing; that absence is the signal.

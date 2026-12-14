@@ -78,6 +78,16 @@ local terminal and VS Code sessions (`af-harness@synced`). Rationale: `docs/deci
 
 Local-only alternative: `/plugin install af-harness --marketplace Helfiel/app-factory`.
 
+## Agents and models ([D-028])
+
+| Agent | Model | Job |
+|---|---|---|
+| `spec-reviewer` | opus, high | fresh-context spec review |
+| `sibling-auditor`, `ui-reviewer` | sonnet, medium | sibling search; UI review |
+| `font-verifier`, `decision-recorder`, `dep-researcher` | haiku | font facts via `tools/design/check-font.mjs`; log entry writing; dependency facts |
+
+`/af-harness:status` runs the self-check on demand.
+
 ## Harness hooks (Node, cross-platform)
 
 | Level | Hook | Does |
@@ -86,6 +96,7 @@ Local-only alternative: `/plugin install af-harness --marketplace Helfiel/app-fa
 | Block | `PreToolUse` Bash → `git-guard.mjs` | refuses force pushes |
 | Confirm | `PreToolUse` Bash → `git-guard.mjs` | asks before new branches, `reset --hard`, `clean -f`, `DROP`/`TRUNCATE` |
 | Fix | `PostToolUse` Write/Edit → `format-file.mjs` | runs the repo's own Prettier; feeds errors back to Claude |
+| Inform | `SessionStart` → `status.mjs --brief` | one line: plugin version vs main, rules, setup state; visible warning on problems ([D-029]) |
 | Fix | `Stop` → `session-state.mjs` | if the session changed the repo, runs `pnpm verify`; blocks finishing on failure |
 
 Claude hooks are fast feedback, not a guarantee (they do not run on every surface): anything

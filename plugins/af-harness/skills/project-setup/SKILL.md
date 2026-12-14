@@ -1,6 +1,7 @@
 ---
 name: project-setup
 description: Onboarding wizard for a new project - defines scope, brand identity, UX/UI parameters and the first story map before any feature work. Use when docs/product/brief.md or docs/design/brand.json has status draft, when starting a new project from app-factory, or when the owner asks to (re)define brand or UX.
+effort: medium
 ---
 
 # Project setup wizard
@@ -71,11 +72,14 @@ Defaults by project type (propose them, the owner decides):
 
    Tabular figures checked 2026-12-14 on the Google Fonts files: IBM Plex Sans, Source Sans 3
    and Nunito Sans have tabular digits by default; Public Sans and Work Sans provide `tnum`.
-   Before proposing, verify each candidate today on its source:
+   Before proposing, verify every candidate family with the `af-harness:font-verifier` agent
+   (Haiku), which runs `node tools/design/check-font.mjs` (D-028). It checks:
    - licence: OFL or similar, self-hostable;
    - tabular figures for the `data` family: default or `tnum`, so that `tabular-nums` works;
    - Latin Extended coverage, so that Italian accents and the € sign render;
    - the weights the token scale needs.
+   Drop or replace any candidate it marks ✗, and quote its table when you show the options. A
+   family that is not on Google Fonts needs a manual check of the same four points.
    Propose 3 final candidates and show them in `brand-options.html` with real copy from the
    brief, in Italian and English: a heading, a paragraph and a table of figures.
 6. Shape (`sharp` 2/4 px or `soft` 4/8 px), density.
