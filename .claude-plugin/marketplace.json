@@ -1,0 +1,12 @@
+{
+  "name": "helfiel-app-factory",
+  "description": "Shared Claude Code harness for Alessandro's applications",
+  "owner": { "name": "Helfiel" },
+  "plugins": [
+    {
+      "name": "af-harness",
+      "source": "./plugins/af-harness",
+      "description": "Shared workflow skills (epic, bugfix, decision, dependency proposal) and safety hooks"
+    }
+  ]
+}
