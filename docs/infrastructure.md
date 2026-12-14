@@ -28,10 +28,19 @@ limited, so every app must share one host name and one IP instead of getting its
 - To check when we build it: Dynu free-plan limits on host names, aliases and wildcard;
   Let's Encrypt rate limits for `ddnsgeek.com` (a shared registrable domain).
 
-## Image updates (D-021, proposed)
-CI builds each image on a native arm64 runner and pushes it to GHCR tagged with the commit
-SHA; after the build and tests pass, it moves the `prod` tag to that SHA. On the VM the
-maintained watchtower fork (`nicholas-fedor/watchtower`) watches `:prod` and recreates the
-container within minutes, as today. A manual "Rollback" workflow moves `prod` back to a chosen
-SHA; a post-deploy CI job polls the app's `/version` until it reports the new SHA and turns red
-otherwise, so a deploy can no longer fail silently.
+## Image updates (D-021)
+Per app (in the template): `release.yml` builds arm64 images on a native runner, pushes them to
+GHCR tagged with the commit SHA and moves `prod` to it once CI is green; `rollback.yml` moves
+`prod` back to a chosen SHA; with the repository variable `PROD_URL` set, both wait until
+`/health` reports the SHA and fail loudly otherwise. `infra/docker-compose.prod.yml` runs the
+images at `:prod` on the external network `edge`.
+
+Shared stack on the VM (to build together with the DDNS work), one instance for all apps:
+- Caddy on 80/443, attached to `edge`, one site block per subdomain.
+- watchtower, image `nickfedor/watchtower` (maintained fork; v1.25.0 on 2026-12-08), with
+  `WATCHTOWER_LABEL_ENABLE=true` (only containers labelled
+  `com.centurylinklabs.watchtower.enable=true`), `WATCHTOWER_INCLUDE_STOPPED=true` and
+  `WATCHTOWER_REVIVE_STOPPED=true` (so the one-shot `migrate` job runs on a new image),
+  `WATCHTOWER_CLEANUP=true`, `WATCHTOWER_POLL_INTERVAL=300` (default is 24 h), GHCR credentials
+  through a mounted Docker `config.json` and `DOCKER_CONFIG` (a read-only `read:packages`
+  token). Option names verified on watchtower.nickfedor.com v1.25.0 docs, 2026-12-14.

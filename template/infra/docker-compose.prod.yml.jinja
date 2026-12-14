@@ -1,0 +1,79 @@
+# Production stack of {{ project_slug }} on the shared VM (D-020, D-021 in app-factory; context:
+# docs/operations/deployment.md). Lives in the repo; on the server it runs from a checkout with:
+#   docker compose -f infra/docker-compose.prod.yml up -d
+# Server-local, never committed: infra/app.env (mode 600; Compose env files interpolate `$`, so
+# write every `$` as `$$`). The shared stack on the VM (one Caddy for every app, one watchtower)
+# provides the external network `edge`; Caddy routes `<subdomain>` to `{{ project_slug }}-web:3000`.
+# Images follow the `prod` tag moved by the Release and Rollback workflows; watchtower recreates
+# a container within its poll interval when `prod` moves. migrate is a one-shot job: watchtower
+# runs it with --include-stopped --revive-stopped, so migrations must be expand/contract
+# (backward compatible): web and migrate are updated independently.
+name: {{ project_slug }}
+{%- set image = "ghcr.io/" ~ (github_repo | lower) %}
+
+services:
+{%- if database == 'postgres' %}
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: ./app.env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [internal]
+{% endif %}
+  migrate:
+    image: {{ image }}/migrate:prod
+    restart: 'no'
+    env_file: ./app.env
+    labels:
+      com.centurylinklabs.watchtower.enable: 'true'
+{%- if database == 'postgres' %}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+{%- else %}
+    volumes:
+      - sqlite:/data
+    network_mode: none
+{%- endif %}
+
+  web:
+    image: {{ image }}/web:prod
+    container_name: {{ project_slug }}-web
+    restart: unless-stopped
+    env_file: ./app.env
+    labels:
+      com.centurylinklabs.watchtower.enable: 'true'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+{%- if database == 'sqlite' %}
+    volumes:
+      - sqlite:/data
+{%- endif %}
+    networks: [edge{% if database == 'postgres' %}, internal{% endif %}]
+
+networks:
+  edge:
+    external: true
+{%- if database == 'postgres' %}
+  internal: {}
+{%- endif %}
+
+volumes:
+  {{ 'pgdata' if database == 'postgres' else 'sqlite' }}:

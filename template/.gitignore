@@ -8,6 +8,8 @@ coverage/
 .env.*
 !.env.example
 !.env.example.jinja
+# Server-local production env file (docs/operations/deployment.md)
+infra/app.env
 *.pem
 *.key
 .DS_Store

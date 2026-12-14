@@ -215,7 +215,7 @@
   to the target, e.g. path routing or schema changes at boot).
 
 ## [D-021] Image updates: SHA tags, a moving `prod` tag, maintained watchtower fork
-- **Date:** 2026-12-14 · **Status:** proposed · **Decider:** owner
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
 - **Context:** SPFA auto-updates with `containrrr/watchtower` on `:latest`. That project was
   archived on 2025-12-17, `:latest` gives no real rollback, and a red CI build left production
   silently on the old image (SPFA TS-026). The owner wants the cleanest option with the same
@@ -227,6 +227,7 @@
 - **Alternatives rejected:** CI deploying over SSH with a deploy key (an inbound credential in
   GitHub and more moving parts); What's Up Docker (UI and 30+ notifiers, more than needed);
   keeping the archived watchtower (no security fixes).
+- **ADR:** [D-021-image-updates](adr/D-021-image-updates.md)
 
 ## [D-022] Project template: Copier wrapper over `template/`, pnpm workspace baseline
 - **Date:** 2026-12-14 · **Status:** accepted · **Decider:** claude (delegated by owner)

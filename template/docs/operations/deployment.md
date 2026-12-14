@@ -44,12 +44,16 @@ status: draft
 - Compose or infrastructure changes are applied on the server by a deploy script
   (`git fetch && git reset --hard origin/main`, `compose pull`, `up -d --remove-orphans`, image
   prune); image-only updates follow the update mechanism below.
-- Image updates (app-factory D-021): CI tags each image with the commit SHA and, once build
-  and tests pass, moves the `prod` tag to it; the maintained watchtower fork
-  (`nicholas-fedor/watchtower`) on the VM pulls `:prod` within minutes. Rollback = the manual
-  "Rollback" workflow moves `prod` back to a chosen SHA. A post-deploy job polls `/version`
-  until it reports the new SHA, so a failed deploy turns CI red. Never `containrrr/watchtower`
-  (archived 2025-12-17) and never deploy `:latest`.
+- Image updates (app-factory D-021):
+  - `.github/workflows/release.yml`: after CI is green on `main`, builds arm64 images, pushes
+    them to GHCR tagged with the SHA and moves `prod` to it; then, if the repository variable
+    `PROD_URL` is set, waits until `PROD_URL/health` reports that SHA and fails otherwise.
+  - `.github/workflows/rollback.yml`: run by hand with an earlier SHA, moves `prod` back.
+  - `infra/docker-compose.prod.yml`: production stack; images follow `:prod` and the shared
+    watchtower (`nickfedor/watchtower`, the maintained fork) recreates them within minutes.
+  - Never `containrrr/watchtower` (archived 2025-12-17), never deploy `:latest`.
+- Migrations are expand/contract (backward compatible): `web` and `migrate` are updated
+  independently, and a rollback restores old code on the newer schema.
 
 ## Backups
 - Encrypted (`age`), off the VM, on a schedule, by a role that can read every row.

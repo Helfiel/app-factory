@@ -1,0 +1,88 @@
+# Release (D-021 in app-factory): after CI is green on main, build the production images on a
+# native arm64 runner (the VM is ARM64; QEMU emulation hung SPFA builds), push them to GHCR
+# tagged with the commit SHA, then move the `prod` tag to that SHA. The VM's watchtower follows
+# `:prod`. When the repository variable PROD_URL is set, the last job waits until production
+# reports the new version on /health and fails otherwise, so a deploy never fails silently.
+# Rollback: the "Rollback" workflow moves `prod` back to an earlier SHA.
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/{{ github_repo | lower }}
+{%- raw %}
+  SHA: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  images:
+    name: Build and push arm64 images, promote to prod
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push migrate
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: infra/Dockerfile
+          target: migrate
+          platforms: linux/arm64
+          push: true
+          tags: ${{ env.IMAGE }}/migrate:${{ env.SHA }}
+      - name: Build and push web
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: infra/Dockerfile
+          target: web
+          platforms: linux/arm64
+          push: true
+          build-args: APP_VERSION=${{ env.SHA }}
+          tags: ${{ env.IMAGE }}/web:${{ env.SHA }}
+      - name: Promote this SHA to prod
+        run: |
+          docker buildx imagetools create -t "$IMAGE/migrate:prod" "$IMAGE/migrate:$SHA"
+          docker buildx imagetools create -t "$IMAGE/web:prod" "$IMAGE/web:$SHA"
+          echo "prod -> $SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: Production reports the new version
+    needs: images
+    if: vars.PROD_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for /health to report this SHA
+        env:
+          PROD_URL: ${{ vars.PROD_URL }}
+        run: |
+          # watchtower polls every 5 minutes; allow three polls plus restart time.
+          for i in $(seq 1 54); do
+            v=$(curl -fsS --max-time 10 "$PROD_URL/health" | jq -r .version || true)
+            if [ "$v" = "$SHA" ]; then echo "Production runs $SHA"; exit 0; fi
+            echo "Production reports '${v:-unreachable}', waiting for $SHA ($i/54)"; sleep 20
+          done
+          echo "::error::Production did not report $SHA within 18 minutes. Check watchtower and the web container logs on the VM."
+          exit 1
+{%- endraw %}
