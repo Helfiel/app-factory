@@ -165,3 +165,14 @@
 - **Alternatives rejected:** a numbered list with phases (reshuffled constantly, numbers
   assigned too early); dated timelines (false precision for a single-owner product); a separate
   release-plan file (one more document to keep in sync).
+
+## [D-017] One decision log, ADRs only for important decisions
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** `docs/decisions.md` stays the single entry point with one `[D-NNN]` entry per
+  decision; a decision that is costly to reverse, touches several modules or persistent data,
+  or weighed two or more serious alternatives also gets `docs/adr/D-NNN-<slug>.md`, linked from
+  its entry. `tools/decisions/check-decisions.mjs` enforces the link both ways.
+- **Alternatives rejected:** two separate registers as in Exavo (decisions land in the wrong one
+  or in both, two places to search); log only (loses the reasoning of big choices); ADR only
+  (heavy for small choices, slow to scan).
+- **ADR:** [D-017-decision-log-and-adrs](adr/D-017-decision-log-and-adrs.md)

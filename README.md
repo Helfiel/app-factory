@@ -38,6 +38,9 @@ procedures (skills) and enforcement (hooks) live in the plugin.
 - `template/tools/roadmap/build-roadmap.mjs`: generates `docs/ROADMAP.md` (story-map matrix,
   dependency graph, work order); `--check` also fails on untraced acceptance criteria and on
   epics outside the story map's rules.
+- `template/docs/decisions.md` + `template/docs/adr/_TEMPLATE.md`: one decision log; important
+  decisions add an ADR linked from their entry; `template/tools/decisions/check-decisions.mjs`
+  keeps them aligned ([D-017]).
 - `template/.claude/rules/20-planning.md`, skills `/af-harness:roadmap`, `/af-harness:spec` and `/af-harness:epic`,
   agent `af-harness:spec-reviewer`.
 
@@ -68,5 +71,6 @@ Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns"
 
 ```
 node --test "tests/*.test.mjs" "plugins/af-harness/tests/*.test.mjs"
+node template/tools/decisions/check-decisions.mjs
 claude plugin validate .
 ```

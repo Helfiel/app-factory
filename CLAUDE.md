@@ -7,10 +7,11 @@ project template, shared config packages and the UI registry. See `README.md` fo
 
 ## This repo
 - The rules above apply to this repo too (it eats its own cooking).
-- Decisions: `docs/decisions.md`. Read it before changing the structure or a distribution
-  mechanism.
-- Harness tests: `node --test "tests/*.test.mjs" "plugins/af-harness/tests/*.test.mjs"` and `claude plugin validate .`
-  must pass before every push.
+- Decisions: `docs/decisions.md` (single log; important ones link an ADR in `docs/adr/`, D-017).
+  Read it before changing the structure or a distribution mechanism.
+- Harness tests: `node --test "tests/*.test.mjs" "plugins/af-harness/tests/*.test.mjs"` ,
+  `node template/tools/decisions/check-decisions.mjs` and `claude plugin validate .` must pass
+  before every push.
 - Hooks and scripts are Node (`.mjs`, no dependencies) so they run unchanged on Windows
   (VS Code) and Linux (cloud sessions). No bash or PowerShell in the harness.
 - Every change to a skill, rule or hook bumps `plugins/af-harness/.claude-plugin/plugin.json`

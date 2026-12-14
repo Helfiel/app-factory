@@ -40,14 +40,19 @@
 - Every resolved ambiguity, architectural choice or rejected alternative is recorded in
   `docs/decisions.md` as a numbered entry (`[D-NNN]`) via `/af-harness:decision`. Never
   re-litigate an accepted decision; supersede it with a new entry.
+- `docs/decisions.md` is the single entry point. An important decision (costly to reverse, or
+  touching several modules or persistent data, or with two or more serious alternatives) also
+  gets an ADR `docs/adr/D-NNN-<slug>.md`, linked from its entry. Read the log; open an ADR only
+  for its reasoning. `node tools/decisions/check-decisions.mjs` keeps the two aligned.
 
 ## Secrets
 - Never commit keys, tokens, `.env` files, real dumps or personal data. Only variable names in
   `.env.example`.
 
 ## Verification
-- Every repo exposes one `pnpm verify` script (format check, lint, typecheck, tests). Run it
-  before declaring work finished; the harness Stop hook runs it too and blocks on failure.
+- Every repo exposes one `pnpm verify` script (format check, lint, typecheck, tests, and the
+  roadmap and decision checks in `tools/`). Run it before declaring work finished; the harness
+  Stop hook runs it too and blocks on failure.
 - For UI work, also run the app and look at the changed screen.
 
 ## Done means done
