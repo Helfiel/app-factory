@@ -47,7 +47,7 @@
   "shape": "soft",
   "density": "comfortable",
   "theme": { "default": "system" },
-  "platform": { "primary": "desktop", "devices": [], "pwa": true },
+  "platform": { "primary": "desktop", "devices": [{ "name": "fold4-cover", "width": 344, "height": 882, "dpr": 2.625 }, { "name": "fold4-main", "width": 690, "height": 829, "dpr": 2.625 }], "pwa": true },
   "antiPatterns": [],
   "forbiddenIcons": []
 }

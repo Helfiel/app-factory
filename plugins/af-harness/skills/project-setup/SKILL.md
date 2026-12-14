@@ -87,7 +87,9 @@ Defaults by project type (propose them, the owner decides):
 
 ## Phase 3 - UX/UI parameters
 1. Platforms: desktop and mobile are always both supported; ask which is primary and the
-   concrete devices to test (name and CSS viewport). PWA yes/no.
+   concrete devices to test (name and CSS viewport). Propose the `brand.json` defaults (Galaxy
+   Z Fold 4 cover 344x882 and main 690x829, DPR 2.625; see DESIGN.md "Target devices") and let the
+   owner edit, drop or add devices. PWA yes/no.
 2. Theme: default `system`, both themes first-class (change only on explicit request).
 3. Landing hierarchy: the hero figure and the fixed order of blocks → `DESIGN.md`.
 4. Domain states and colours (e.g. simulated, estimated, confidence, granularity): key,

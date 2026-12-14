@@ -348,3 +348,14 @@
   language; main). Setup replaces it with the full block (D-019).
 - **Alternatives rejected:** rely on the repo gate rule (not read by the coordinator); wait for
   the first thread (never created).
+
+## [D-032] Galaxy Z Fold 4 as default target device in the template
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** The owner's phone is a Galaxy Z Fold 4; new projects must receive its viewports.
+- **Decision:** `brand.json` defaults `platform.devices` to Fold 4 cover (344x882) and main
+  (690x829), DPR 2.625 (schema gains optional `dpr`); the mockup kit already reads these as widths;
+  `DESIGN.md` records the table and its source; project-setup proposes them and the owner may edit.
+  Nothing is added to the always-loaded rules. Caveat: CSS viewports are derived (physical / DPR),
+  not published by Samsung; verify on the device.
+- **Alternatives rejected:** a rule in 00-core (always-loaded tokens for data); no default (every
+  project would re-ask).
