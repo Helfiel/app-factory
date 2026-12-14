@@ -31,6 +31,6 @@ Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns"
 ## Tests
 
 ```
-node --test plugins/af-harness/tests/protect-files.test.mjs
+node --test "plugins/af-harness/tests/*.test.mjs"
 claude plugin validate .
 ```
