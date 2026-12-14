@@ -5,9 +5,17 @@ Standard prompt to start a new app from app-factory ([D-023]). The owner:
 1. creates an empty GitHub repository (default branch `main`) and a claude.ai project with that
    repository **and `Helfiel/app-factory`** attached (the template is private: the session
    needs read access to clone it);
-2. pastes the prompt below as the first message, replacing `<owner>/<repo>`;
-3. at the end of project setup pastes the generated `docs/product/claude-project-instructions.md`
-   block into the project's instructions.
+2. pastes this starter block into the project's instructions (Project settings → Instructions),
+   because the project coordinator does not read repo rules and the full block is only generated
+   by setup itself (D-031):
+   ```text
+   If docs/product/brief.md, docs/design/brand.json or docs/product/story-map.md is missing or
+   has status draft, start a thread that runs /af-harness:project-setup before any other work.
+   Talk to the owner in Italian; everything committed is English; work only on main.
+   ```
+3. pastes the prompt below as the first message, replacing `<owner>/<repo>`;
+4. at the end of project setup pastes the generated `docs/product/claude-project-instructions.md`
+   block into the project's instructions, replacing the starter block.
 
 The prompt runs the template, it does not ask the agent to read and imitate app-factory: the
 result is deterministic, versioned and updatable with `copier update`.

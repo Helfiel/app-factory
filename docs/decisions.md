@@ -338,3 +338,13 @@
   (`systemMessage`), not into the context.
 - **Alternatives rejected:** one prompt per app (duplication); marker = plugin version (noisy:
   most plugin changes do not touch rules).
+
+## [D-031] Starter instructions block for new projects
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** The project coordinator does not read `.claude/rules`, and the full instructions
+  block is produced by the setup it is meant to trigger: in TravelApp the wizard never started.
+- **Decision:** `docs/bootstrap-prompt.md` has the owner paste a 50-word starter block into the
+  project instructions at creation (start a setup thread when the setup docs are missing or draft;
+  language; main). Setup replaces it with the full block (D-019).
+- **Alternatives rejected:** rely on the repo gate rule (not read by the coordinator); wait for
+  the first thread (never created).
