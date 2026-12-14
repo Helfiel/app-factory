@@ -213,3 +213,17 @@
   open for a separate decision.
 - **Alternatives rejected:** no deploy context until the first deploy (design choices made blind
   to the target, e.g. path routing or schema changes at boot).
+
+## [D-021] Image updates: SHA tags, a moving `prod` tag, maintained watchtower fork
+- **Date:** 2026-12-14 · **Status:** proposed · **Decider:** owner
+- **Context:** SPFA auto-updates with `containrrr/watchtower` on `:latest`. That project was
+  archived on 2025-12-17, `:latest` gives no real rollback, and a red CI build left production
+  silently on the old image (SPFA TS-026). The owner wants the cleanest option with the same
+  comfort as watchtower.
+- **Decision:** CI tags images with the commit SHA and moves `prod` to it after build and tests;
+  the maintained fork `nicholas-fedor/watchtower` (drop-in replacement, releases through
+  Dec 2026) pulls `:prod`; a manual Rollback workflow re-points `prod`; a post-deploy job checks
+  `/version` and fails loudly. Details: `docs/infrastructure.md`.
+- **Alternatives rejected:** CI deploying over SSH with a deploy key (an inbound credential in
+  GitHub and more moving parts); What's Up Docker (UI and 30+ notifiers, more than needed);
+  keeping the archived watchtower (no security fixes).

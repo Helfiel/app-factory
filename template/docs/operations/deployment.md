@@ -21,10 +21,10 @@ status: draft
 | Exposure | Only Caddy on 80/443; app, API and database bind to `127.0.0.1` or the internal Docker network; SSH key-only |
 | Request path | browser → Caddy → web (Next.js) → `/api/*` same-origin to the API; the browser never calls the API cross-origin |
 | Images | Built in CI on a **native arm64 runner** (no QEMU emulation: it hung SPFA builds for hours), pushed to GHCR |
-| Database | Postgres in its own container, data on a host volume; the app connects as a non-superuser role |
+| Database | Postgres in its own container, data on a host volume (a dedicated server makes it the default); the app connects as a non-superuser role |
 | Migrations | A one-shot `migrate` service runs before the API starts; the API never alters schema at boot |
 | Health | `/health` liveness; `/health/ready` checks the DB and pending migrations; compose health checks on every service |
-| Subdomain | `<app>.<host>` — fill in at setup |
+| Subdomain | `<app>.<host>.ddnsgeek.com` on the shared DDNS host (app-factory `docs/infrastructure.md`) — fill in at setup |
 | Shares the VM with | <list the other apps and their subdomains> |
 
 ## Secrets and server-local files
@@ -36,19 +36,20 @@ status: draft
 - No secret in images, build args or compose files; `docker history` must show none.
 
 ## Deploy, verify, roll back
-- Images are tagged with the commit SHA (plus `latest` for convenience). Production runs a
-  **pinned SHA**, so a rollback is "deploy the previous SHA".
+- Images are tagged with the commit SHA. Production follows the `prod` tag, which always points
+  at a known SHA, so a rollback is "point `prod` at the previous SHA".
 - Verify a deploy by its **effect in production** (a version endpoint, a schema value, a log
   line), never by the push: in SPFA a red CI build silently left production on the old image
   while git showed the new commit.
 - Compose or infrastructure changes are applied on the server by a deploy script
   (`git fetch && git reset --hard origin/main`, `compose pull`, `up -d --remove-orphans`, image
   prune); image-only updates follow the update mechanism below.
-- **Open, decide per project or for all apps:** the update mechanism. SPFA uses watchtower on
-  `:latest`, but `containrrr/watchtower` was archived on 2025-12-17 (no more security fixes) and
-  `:latest` defeats pinned rollbacks. Options: a deploy script run with a SHA (by the owner over
-  SSH, or by CI over SSH with a deploy key), or a maintained pull-based updater. Record the
-  choice in `docs/decisions.md`.
+- Image updates (app-factory D-021): CI tags each image with the commit SHA and, once build
+  and tests pass, moves the `prod` tag to it; the maintained watchtower fork
+  (`nicholas-fedor/watchtower`) on the VM pulls `:prod` within minutes. Rollback = the manual
+  "Rollback" workflow moves `prod` back to a chosen SHA. A post-deploy job polls `/version`
+  until it reports the new SHA, so a failed deploy turns CI red. Never `containrrr/watchtower`
+  (archived 2025-12-17) and never deploy `:latest`.
 
 ## Backups
 - Encrypted (`age`), off the VM, on a schedule, by a role that can read every row.

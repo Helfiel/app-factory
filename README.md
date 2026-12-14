@@ -35,6 +35,8 @@ procedures (skills) and enforcement (hooks) live in the plugin.
 - `template/docs/product/claude-project-instructions.md`: block that setup fills and the owner
   pastes into the claude.ai Project instructions, so the coordinator follows the advisor role,
   language and git rules too ([D-019]).
+- `docs/infrastructure.md`: the owner's shared production setup and planned infrastructure
+  work (one DDNS host with a subdomain per app, image updates [D-021]).
 - `template/docs/operations/deployment.md`: production context (OCI ARM64 VM, shared Caddy,
   subdomain per app, SHA-pinned images, backups that count only once restored) so every
   session sees where the app will run ([D-020]).
