@@ -6,7 +6,8 @@
 //   node tools/roadmap/build-roadmap.mjs --check    fail if out of date, invalid or untraced
 // Traceability: every AC id of an epic in status in-progress or done must appear in at
 // least one test file (names containing .test. or .spec.) unless the AC is tagged [manual]
-// or marked withdrawn.
+// or marked withdrawn. Mockup alignment: an AC citing mockups/<page>.html needs an element
+// with data-ac="<id>" in docs/design/mockups/src/<page>.html, and every data-ac must name a live AC.
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -37,10 +38,51 @@ export function extractCriteria(text) {
   for (const line of text.split(/\r?\n/)) {
     const m = line.match(/\*\*(AC-\d+\.\d+)\*\*(.*)$/);
     if (!m) continue;
-    acs.push({ id: m[1], manual: /\[manual\]/i.test(m[2]), withdrawn: /withdrawn/i.test(m[2]) });
+    const mockups = [...m[2].matchAll(/mockups\/([\w.-]+?\.html)/g)].map((x) => x[1]);
+    acs.push({ id: m[1], manual: /\[manual\]/i.test(m[2]), withdrawn: /withdrawn/i.test(m[2]), mockups });
   }
   return acs;
 }
+
+/** Map of mockup file name -> Set of AC ids found in data-ac attributes. */
+export function loadMockupAcs(dir) {
+  const map = new Map();
+  if (!existsSync(dir)) return map;
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith(".html") || f.startsWith("_")) continue;
+    const ids = new Set();
+    for (const m of readFileSync(join(dir, f), "utf8").matchAll(/data-ac="([^"]+)"/g)) {
+      for (const id of m[1].split(/\s+/)) if (id) ids.add(id);
+    }
+    map.set(f, ids);
+  }
+  return map;
+}
+
+/** Two-way mockup/AC alignment: cited mockups must carry the AC; data-ac must name a live AC. */
+export function mockupAlignment(epics, mockupAcs) {
+  const errors = [];
+  const live = new Set();
+  for (const e of epics) {
+    if (e.fm.status === "cancelled") continue;
+    for (const ac of e.criteria) {
+      if (ac.withdrawn) continue;
+      live.add(normalizeAc(ac.id));
+      for (const file of ac.mockups ?? []) {
+        if (!mockupAcs.has(file)) errors.push(`${e.fm.id} ${ac.id}: cites mockups/${file}, which does not exist`);
+        else if (![...mockupAcs.get(file)].some((x) => normalizeAc(x) === normalizeAc(ac.id))) {
+          errors.push(`${e.fm.id} ${ac.id}: mockups/${file} has no element with data-ac="${ac.id}"`);
+        }
+      }
+    }
+  }
+  for (const [file, ids] of mockupAcs) {
+    for (const id of ids) if (!live.has(normalizeAc(id))) errors.push(`mockups/${file}: data-ac="${id}" matches no live acceptance criterion`);
+  }
+  return errors;
+}
+
+const normalizeAc = (id) => id.replace(/^AC-0*(\d+)\./, "AC-$1.");
 
 export function loadEpics(dir) {
   if (!existsSync(dir)) return [];
@@ -130,6 +172,7 @@ function main() {
   const epics = loadEpics(join(ROOT, "docs", "epics"));
   const errors = validate(epics);
   const tests = listTestFiles(ROOT).map((f) => readFileSync(f, "utf8")).join("\n");
+  errors.push(...mockupAlignment(epics, loadMockupAcs(join(ROOT, "docs", "design", "mockups", "src"))));
   const missing = untraced(epics, tests);
   if (missing.length) errors.push(`Acceptance criteria without a test mentioning their id:\n  - ${missing.join("\n  - ")}`);
   if (errors.length) {

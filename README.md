@@ -26,6 +26,9 @@ procedures (skills) and enforcement (hooks) live in the plugin.
   what `/af-harness:project-setup` fills in (scope → brand → UX).
 - `template/tools/design/build-tokens.mjs`: `brand.json` → Tailwind 4 tokens, WCAG contrast check.
 - `/af-harness:ui-review`: conformance gate for every UI slice.
+- Mockups: `template/docs/design/mockups/{src,kit}` + `template/tools/design/build-mockups.mjs`
+  (standalone pages with tokens inlined, review bar for theme/width/state/AC overlay),
+  skill `/af-harness:mockup` ([D-015]).
 
 ## Roadmap and requirements
 

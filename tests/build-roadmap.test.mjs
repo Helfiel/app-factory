@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseFrontMatter, extractCriteria, validate, untraced, render, merge } from "../template/tools/roadmap/build-roadmap.mjs";
+import { parseFrontMatter, extractCriteria, validate, untraced, render, merge, mockupAlignment } from "../template/tools/roadmap/build-roadmap.mjs";
 
 const epic = (file, fm, acs = []) => ({ file, fm, criteria: acs });
 
@@ -12,9 +12,9 @@ test("parses front matter scalars, numbers and inline lists", () => {
 test("extracts AC ids with manual and withdrawn markers", () => {
   const acs = extractCriteria("- **AC-12.1** When x [e2e]\n- **AC-12.2** If y [manual]\n- **AC-12.3** withdrawn");
   assert.deepEqual(acs, [
-    { id: "AC-12.1", manual: false, withdrawn: false },
-    { id: "AC-12.2", manual: true, withdrawn: false },
-    { id: "AC-12.3", manual: false, withdrawn: true },
+    { id: "AC-12.1", manual: false, withdrawn: false, mockups: [] },
+    { id: "AC-12.2", manual: true, withdrawn: false, mockups: [] },
+    { id: "AC-12.3", manual: false, withdrawn: true, mockups: [] },
   ]);
 });
 
@@ -59,4 +59,25 @@ test("render lists live epics, retires cancelled ones, and merge keeps human tex
 test("E01 owns AC-1.x and AC-01.x (leading zeros ignored)", () => {
   const errs = validate([epic("E01-a.md", { id: "E01", title: "A", status: "ready" }, [{ id: "AC-1.1" }, { id: "AC-01.2" }])]);
   assert.deepEqual(errs, []);
+});
+
+test("mockup alignment works in both directions", () => {
+  const epics = [
+    epic("E03-a.md", { id: "E03", status: "ready" }, extractCriteria(
+      "- **AC-3.1** When x, the app shall show y as in mockups/overview.html. [e2e]\n" +
+      "- **AC-3.2** When z, the app shall show w as in mockups/overview.html. [e2e]\n" +
+      "- **AC-3.3** withdrawn",
+    )),
+  ];
+  const mockups = new Map([["overview.html", new Set(["AC-3.1", "AC-03.3", "AC-9.9"])]]);
+  const errs = mockupAlignment(epics, mockups);
+  assert.ok(errs.some((e) => e.includes("AC-3.2: mockups/overview.html has no element")));
+  assert.ok(errs.some((e) => e.includes('data-ac="AC-03.3" matches no live')));
+  assert.ok(errs.some((e) => e.includes('data-ac="AC-9.9" matches no live')));
+  assert.ok(!errs.some((e) => e.includes("AC-3.1:")));
+});
+
+test("citing a missing mockup is an error", () => {
+  const epics = [epic("E04-a.md", { id: "E04", status: "ready" }, extractCriteria("- **AC-4.1** as in mockups/nope.html [e2e]"))];
+  assert.ok(mockupAlignment(epics, new Map())[0].includes("does not exist"));
 });

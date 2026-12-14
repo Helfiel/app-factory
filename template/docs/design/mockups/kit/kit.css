@@ -1,0 +1,40 @@
+/* app-factory mockup kit: base patterns on top of the generated tokens. Keep it small. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-sans);font-size:var(--text-sm);font-variant-numeric:tabular-nums;line-height:1.45}
+h1,h2,h3{font-family:var(--font-display);margin:0 0 8px}
+h1{font-size:var(--text-xl)}h2{font-size:var(--text-lg)}h3{font-size:var(--text-base)}
+a,.link{color:var(--accent)}
+.muted{color:var(--text-muted)}
+.af-shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.af-nav{background:var(--surface);border-right:1px solid var(--border);padding:16px}
+.af-nav a{display:block;padding:8px 12px;border-radius:var(--radius-md);color:var(--text);text-decoration:none}
+.af-nav a[aria-current]{background:var(--raised);box-shadow:inset 3px 0 0 var(--accent)}
+.af-main{padding:24px;max-width:1440px}
+.af-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px}
+.af-grid{display:grid;gap:16px}
+.af-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-md);padding:8px 16px;font:inherit;min-height:40px}
+.af-btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border-strong)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.af-table{width:100%;border-collapse:collapse}
+.af-table th{background:var(--raised);text-align:left;font-weight:600}
+.af-table th,.af-table td{padding:8px 12px;border-bottom:1px solid var(--border)}
+.af-table td.num,.af-table th.num{text-align:right}
+.af-badge{display:inline-flex;gap:4px;align-items:center;border-radius:var(--radius-sm);padding:2px 8px;font-size:var(--text-xs);border:1px solid currentColor}
+.af-badge.negative{color:var(--negative)}.af-badge.warning{color:var(--warning)}.af-badge.positive{color:var(--positive)}
+.af-banner{border:1px solid var(--warning);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px}
+.af-skeleton{background:linear-gradient(90deg,var(--raised),var(--surface),var(--raised));background-size:200% 100%;border-radius:var(--radius-sm);min-height:16px}
+.af-empty{border:1px dashed var(--border-strong);border-radius:var(--radius-md);padding:32px;text-align:center;color:var(--text-muted)}
+/* State switching: only the block matching body[data-state] is shown. */
+[data-show-state]{display:none}
+body[data-state="ready"] [data-show-state~="ready"],body[data-state="empty"] [data-show-state~="empty"],
+body[data-state="loading"] [data-show-state~="loading"],body[data-state="error"] [data-show-state~="error"],
+body[data-state="stale"] [data-show-state~="stale"],body[data-state="partial"] [data-show-state~="partial"]{display:block}
+/* Review bar (not product UI). */
+.af-review{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 12px;background:#2b2b2b;color:#f0f0f0;font:12px/1.4 system-ui,sans-serif}
+.af-review button{font:inherit;background:#444;color:#f0f0f0;border:1px solid #666;border-radius:4px;padding:2px 8px}
+.af-review button[aria-pressed="true"]{background:#f0f0f0;color:#111}
+.af-frame{margin:0 auto;transition:max-width .2s}
+[data-ac]{outline:1px dashed transparent}
+body.af-show-ac [data-ac]{outline-color:#d0a;position:relative}
+body.af-show-ac [data-ac]::before{content:attr(data-ac);font:10px system-ui;background:#d0a;color:#fff;padding:0 4px;position:absolute;top:-8px;left:4px}
+@media (max-width:720px){.af-shell{grid-template-columns:1fr}.af-nav{display:none}}

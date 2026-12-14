@@ -1,0 +1,24 @@
+<!--
+title: Example page
+epic: E00
+status: live
+-->
+<div class="af-shell">
+  <nav class="af-nav" aria-label="Main">
+    <a href="#" aria-current="page" data-i18n="nav.overview">Overview</a>
+    <a href="#" data-i18n="nav.settings">Settings</a>
+  </nav>
+  <main class="af-main">
+    <h1>Overview</h1>
+    <div data-show-state="stale" class="af-banner" data-ac="AC-0.2">Data updated 9 days ago</div>
+    <section class="af-card" data-show-state="ready stale partial" data-ac="AC-0.1">
+      <table class="af-table">
+        <thead><tr><th>Item</th><th class="num">Amount</th></tr></thead>
+        <tbody><tr><td>Example row</td><td class="num">1.234,56 €</td></tr></tbody>
+      </table>
+    </section>
+    <div class="af-empty" data-show-state="empty">No data for this period</div>
+    <div data-show-state="loading"><div class="af-skeleton" style="height:120px"></div></div>
+    <div class="af-banner" data-show-state="error" style="border-color:var(--negative)">Source unreachable</div>
+  </main>
+</div>

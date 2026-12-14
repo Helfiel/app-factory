@@ -130,3 +130,20 @@
   (from Clivans) and a review by the `spec-reviewer` agent with no prior context. Vertical
   slices are a checklist inside the epic; no separate tasks file.
 - **Alternatives rejected:** a separate `tasks.md` (one more file to keep in sync).
+
+## [D-015] Mockup-first, constrained
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** Exavo's mockup → comment → epic loop surfaces real requirements early, but in its
+  current form it costs ~570 KB of HTML (≈140k tokens) for 8 mockups, copies token values into
+  four places, writes acceptance criteria as layout descriptions, and keeps every mockup alive
+  forever while most of the app is designed before it is built.
+- **Decision:** Mockup-first is the default, with seven constraints: (1) just in time, only the
+  next one or two epics; (2) a mockup is live until its epic is done, then frozen, and the
+  running app plus screenshots become the reference; (3) mockups inline the generated tokens,
+  never copied values; (4) two-way alignment checked by script via `data-ac` attributes;
+  (5) shared kit (shell, states, components, review bar) in app-factory, built by a
+  zero-dependency Node script, 40 KB budget per page fragment; (6) acceptance criteria describe
+  behaviour in EARS and cite mockup elements, not pixels; (7) optionally publish a mockup as a
+  private Artifact for inline comments.
+- **Alternatives rejected:** mockups for the whole app up front (big design up front, rewritten
+  anyway); permanently live mockups (double maintenance); per-project Python generators.
