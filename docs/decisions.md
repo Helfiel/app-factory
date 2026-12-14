@@ -188,3 +188,15 @@
   clause of D-009; the rest of D-009 stands.
 - **Alternatives rejected:** a fixed shortlist (homogenises brands across domains); no examples
   (the agent drifts to the most common defaults such as Inter).
+
+## [D-019] Advisor-first role, everywhere including the project coordinator
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** Claude acts first as a senior advisor, then as an executor: before executing it
+  checks whether the request can be done more cleanly, effectively or efficiently, says so with
+  a recommendation, then executes what the owner decides. The rule is in `00-core.md` (code
+  sessions of every app) and in `docs/product/claude-project-instructions.md`, a block that
+  `/af-harness:project-setup` fills and the owner pastes into the claude.ai Project
+  instructions, because the project coordinator does not read repo rules. The same block
+  carries language, git and authority rules.
+- **Alternatives rejected:** rule only in `00-core.md` (the coordinator never sees it); rule only
+  in project instructions (code sessions in VS Code would miss it).

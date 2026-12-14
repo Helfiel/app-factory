@@ -5,9 +5,9 @@ description: Onboarding wizard for a new project - defines scope, brand identity
 
 # Project setup wizard
 
-Goal: fill `docs/product/brief.md`, `docs/design/brand.json`, `docs/design/DESIGN.md` and
-`docs/product/story-map.md`, generate the tokens and the roadmap and record the choices, in
-four phases and in this order. Ask in small
+Goal: fill `docs/product/brief.md`, `docs/design/brand.json`, `docs/design/DESIGN.md`,
+`docs/product/story-map.md` and `docs/product/claude-project-instructions.md`, generate the
+tokens and the roadmap and record the choices, in four phases and in this order. Ask in small
 batches (max 3-4 questions per turn), always with options and a recommendation, in Italian.
 Write each answer into the files as soon as it is given, so a pause loses nothing.
 
@@ -93,4 +93,8 @@ build is the R1 journey the owner will use first.
 2. Record one `docs/decisions.md` entry per major choice (project type, accent and role,
    typography, primary platform, each override) via `/af-harness:decision`.
 3. Set `status` to `approved` in `brief.md`, `brand.json` and `story-map.md` only after the
-   owner confirms the summary; run `node tools/roadmap/build-roadmap.mjs`. Commit on `main`.
+   owner confirms the summary; run `node tools/roadmap/build-roadmap.mjs`.
+4. Fill `docs/product/claude-project-instructions.md` (D-019): repository, write scope and
+   product purpose in the placeholders, nothing else changed unless the owner asks. Set its
+   `status: approved`, show the block, and ask the owner to paste it into the claude.ai Project
+   instructions, so the coordinator follows the advisor role, language and git rules too. Commit on `main`.
