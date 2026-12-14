@@ -1,5 +1,5 @@
 {
   "name": "af-harness",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Shared workflow skills (epic, bugfix, decision, dependency proposal) and safety hooks"
 }

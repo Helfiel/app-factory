@@ -176,3 +176,15 @@
   or in both, two places to search); log only (loses the reasoning of big choices); ADR only
   (heavy for small choices, slow to scan).
 - **ADR:** [D-017-decision-log-and-adrs](adr/D-017-decision-log-and-adrs.md)
+
+## [D-018] Font suggestions are five illustrative pairs, adapted per project
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** D-009 fixed "three suggested pairs" at setup. One fixed list cannot fit both a
+  travel blog and a finance tool.
+- **Decision:** The setup wizard ships five illustrative display + data pairs, each with its
+  character and example fit. The new project's agent must review the list against the
+  project's brief, may replace, drop or add pairs, justifies each proposal for that project,
+  and shows three final candidates in the brand-options mockup. This amends only the font
+  clause of D-009; the rest of D-009 stands.
+- **Alternatives rejected:** a fixed shortlist (homogenises brands across domains); no examples
+  (the agent drifts to the most common defaults such as Inter).

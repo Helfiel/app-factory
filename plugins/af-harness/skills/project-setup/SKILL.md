@@ -47,10 +47,29 @@ Defaults by project type (propose them, the owner decides):
    focus ring, a data table, a chart) so the owner chooses by looking.
 4. Neutral temperature: `neutral`, `cool` or `warm`; keep the calibrated defaults unless the
    owner wants a temperature change, then re-check contrast.
-5. Typography: two families, `display` and `data`. Always chosen here, never Inter or Roboto
-   alone. Suggest three pairs and verify today, on the font's source, the licence (OFL or
-   similar) and native tabular figures before proposing: e.g. Space Grotesk + IBM Plex Sans
-   (technical), Manrope + Source Sans 3 (calm), Bricolage Grotesque + Public Sans (warmer).
+5. Typography (D-018): two families, `display` and `data`. Always chosen here, never Inter or
+   Roboto alone. The five pairs below are **illustrative only**, a starting palette: review
+   them against this project's brief (domain, audience, tone of voice, reading length, data
+   density, primary platform) and replace, drop or add pairs freely. A travel blog and a
+   finance tool need different type; say why each proposed pair fits *this* project.
+
+   | Display + data | Character | Fits, for example |
+   |---|---|---|
+   | Space Grotesk + IBM Plex Sans | technical, precise | data-dense tools, dashboards |
+   | Manrope + Source Sans 3 | calm, neutral | finance, insight instruments |
+   | Bricolage Grotesque + Public Sans | warm, approachable | workflows, forms, consumer apps |
+   | Fraunces + Work Sans | editorial, expressive serif headings | travel, blogs, content catalogs |
+   | Sora + Nunito Sans | friendly, rounded | personal and lifestyle apps, mobile-first |
+
+   Tabular figures checked 2026-12-14 on the Google Fonts files: IBM Plex Sans, Source Sans 3
+   and Nunito Sans have tabular digits by default; Public Sans and Work Sans provide `tnum`.
+   Before proposing, verify each candidate today on its source:
+   - licence: OFL or similar, self-hostable;
+   - tabular figures for the `data` family: default or `tnum`, so that `tabular-nums` works;
+   - Latin Extended coverage, so that Italian accents and the € sign render;
+   - the weights the token scale needs.
+   Propose 3 final candidates and show them in `brand-options.html` with real copy from the
+   brief, in Italian and English: a heading, a paragraph and a table of figures.
 6. Shape (`sharp` 2/4 px or `soft` 4/8 px), density.
 7. Brand-specific anti-patterns and forbidden icons.
 
