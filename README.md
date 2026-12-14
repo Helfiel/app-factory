@@ -27,6 +27,14 @@ procedures (skills) and enforcement (hooks) live in the plugin.
 - `template/tools/design/build-tokens.mjs`: `brand.json` → Tailwind 4 tokens, WCAG contrast check.
 - `/af-harness:ui-review`: conformance gate for every UI slice.
 
+## Roadmap and requirements
+
+- `template/docs/epics/_TEMPLATE.md`: one file per epic, status only in its front matter.
+- `template/tools/roadmap/build-roadmap.mjs`: generates `docs/ROADMAP.md`; `--check` also fails
+  on untraced acceptance criteria.
+- `template/.claude/rules/20-planning.md`, skills `/af-harness:spec` and `/af-harness:epic`,
+  agent `af-harness:spec-reviewer`.
+
 ## Install the harness
 
 Once, on the claude.ai account: claude.ai/customize/plugins → add marketplace

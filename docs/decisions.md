@@ -103,3 +103,30 @@
   always-on rule (`05-project-setup.md`) makes Claude run `/af-harness:project-setup` (scope,
   then brand identity, then UX/UI) before any other work. Implemented as a rule, not a hook,
   so it works in VS Code, cloud sessions and project threads alike.
+
+## [D-012] Roadmap generated from epic front matter; one status vocabulary
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** The four apps track status in several places (epic, roadmap table, even
+  CLAUDE.md), which drifts, and use four different status vocabularies.
+- **Decision:** Status lives only in each epic's front matter, from a fixed set: proposed,
+  ready, in-progress, done, parked, cancelled. `tools/roadmap/build-roadmap.mjs` generates the
+  dependency graph and work order in `docs/ROADMAP.md`; `--check` fails CI if it is stale.
+  Epic ids are permanent; cancelled numbers are retired. Decisions are never written inside
+  the roadmap. The roadmap stays in the repo, not in GitHub Issues/Projects.
+- **Alternatives rejected:** a hand-maintained status table (drifts); an `implemented` status
+  for work awaiting real-data evidence (expressed instead as open exit evidence that blocks
+  `done`).
+
+## [D-013] EARS acceptance criteria with stable ids and test traceability
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** All acceptance criteria, UI included, use EARS with ids `AC-<NN>.<n>` (append
+  only) and a verification tag; test names carry the id; `build-roadmap.mjs --check` fails when
+  an in-progress or done epic has a criterion with no test mentioning it (except `[manual]`
+  and withdrawn). UI criteria cite mockup elements rather than describing pixels.
+
+## [D-014] Definition of Ready, fresh-context review, slices inside the epic
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** An epic becomes `ready` only after the six-dimension Definition of Ready
+  (from Clivans) and a review by the `spec-reviewer` agent with no prior context. Vertical
+  slices are a checklist inside the epic; no separate tasks file.
+- **Alternatives rejected:** a separate `tasks.md` (one more file to keep in sync).

@@ -12,10 +12,13 @@ description: Start, implement and close an epic or feature against its spec. Use
    create the mockup first and ask for approval.
 3. If the spec is ambiguous, or conflicts with another document or a decision, stop and ask.
    Do not pick a side.
-4. Mark the epic `in progress` where the repo tracks status.
+4. The epic must be `ready` (Definition of Ready passed, see `/af-harness:spec`). Set
+   `status: in-progress` in its front matter and regenerate the roadmap
+   (`node tools/roadmap/build-roadmap.mjs`).
 
 ## Implement
-5. Write the tests that encode the acceptance criteria first.
+5. Write the tests that encode the acceptance criteria first; each test name contains its
+   `AC-<NN>.<n>` id.
 6. Implement the minimum that makes them pass. Constants and economic or domain parameters go
    in the repo's config/constants module, never inline.
 
@@ -31,5 +34,6 @@ description: Start, implement and close an epic or feature against its spec. Use
   WRITE routing table. A new decision goes to the decision log.
 
 ## Close
-7. Mark the epic done with a short note of what shipped and any deviation from the spec. A
-   deviation updates the spec in place with a line in its decisions log.
+7. Set `status: done` only when the exit evidence is met, add a short note of what shipped,
+   regenerate the roadmap and make sure `build-roadmap.mjs --check` passes (every AC traced).
+   A deviation from the spec updates the spec in place and gets a `[D-NNN]` decision.
