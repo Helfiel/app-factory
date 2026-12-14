@@ -35,6 +35,9 @@ procedures (skills) and enforcement (hooks) live in the plugin.
 - `template/docs/product/claude-project-instructions.md`: block that setup fills and the owner
   pastes into the claude.ai Project instructions, so the coordinator follows the advisor role,
   language and git rules too ([D-019]).
+- `template/docs/operations/deployment.md`: production context (OCI ARM64 VM, shared Caddy,
+  subdomain per app, SHA-pinned images, backups that count only once restored) so every
+  session sees where the app will run ([D-020]).
 - `template/docs/product/story-map.md`: outcomes, user journeys (one mockup page each) and
   releases with Now/Next/Later horizons; an epic is one journey x release cell ([D-016]).
 - `template/docs/epics/_TEMPLATE.md`: one file per epic, status only in its front matter.

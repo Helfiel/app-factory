@@ -81,6 +81,9 @@ Defaults by project type (propose them, the owner decides):
 4. Domain states and colours (e.g. simulated, estimated, confidence, granularity): key,
    en/it label, meaning, colour pair → `brand.json` `domainStates`; meaning → `DESIGN.md`.
 5. Any override of the base UI rules (`.claude/rules/10-ui.md`) → `DESIGN.md` "Overrides".
+6. Production context (D-020): fill `docs/operations/deployment.md` with the subdomain, the apps
+   that share the VM and any deviation from the owner's standard target; keep the standard
+   unless the owner says otherwise. Set its `status: approved`.
 
 ## Phase 4 - Story map (`story-map.md`, D-016)
 Run the "Build" part of `/af-harness:roadmap`: journeys (4-8, one mockup page each), the walking

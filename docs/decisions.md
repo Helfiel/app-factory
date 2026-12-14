@@ -200,3 +200,16 @@
   carries language, git and authority rules.
 - **Alternatives rejected:** rule only in `00-core.md` (the coordinator never sees it); rule only
   in project instructions (code sessions in VS Code would miss it).
+
+## [D-020] Production deployment context in every project
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Decision:** Every project carries `docs/operations/deployment.md`, a context document that
+  gives every session full visibility of the production target: the owner's standard (OCI
+  Always Free ARM64 VM shared by the apps, one Caddy, one subdomain per app, native arm64 CI
+  images on GHCR pinned by commit SHA, separate migrate step, readiness check, encrypted
+  off-box backups verified by restore), the lessons from SPFA (env `$` interpolation, silent
+  stale deploys, truncated backups) and what Claude may not do on production. Setup fills the
+  per-project values. The update mechanism (watchtower is archived since 2025-12-17) is left
+  open for a separate decision.
+- **Alternatives rejected:** no deploy context until the first deploy (design choices made blind
+  to the target, e.g. path routing or schema changes at boot).
