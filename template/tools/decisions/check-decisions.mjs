@@ -16,7 +16,8 @@ const status = (text) => text.match(/\*\*Status:\*\*\s*([^·\n]+)/)?.[1].trim() 
 /** Entries of docs/decisions.md: { id, title, status, adr, line }. */
 export function parseLog(text) {
   const entries = [];
-  const parts = text.split(/^(?=## \[D-)/m);
+  // HTML comments hold the entry-format example of the template: never real entries.
+  const parts = text.replace(/<!--[\s\S]*?-->/g, "").split(/^(?=## \[D-)/m);
   for (const part of parts) {
     const h = part.match(/^## \[D-(\d+)\]\s*(.*)$/m);
     if (!h) continue;

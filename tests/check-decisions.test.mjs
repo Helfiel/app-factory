@@ -74,3 +74,9 @@ test("log ids are unique and ascending, statuses valid, links and supersessions 
   assert.ok(errs.some((e) => e.includes("D-006 is superseded but names no D-NNN")));
   assert.ok(errs.some((e) => e.includes("D-006 links an ADR of another decision")));
 });
+
+test("entries inside HTML comments (the template's format example) are ignored", () => {
+  const text = `# Decisions\n\n<!-- Entry format:\n## [D-001] Short title\n- **ADR:** [D-001-x](adr/D-001-x.md)\n-->\n`;
+  assert.deepEqual(parseLog(text), []);
+  assert.deepEqual(check(parseLog(text), []), []);
+});
