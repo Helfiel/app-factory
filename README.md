@@ -26,6 +26,19 @@ local terminal and VS Code sessions (`af-harness@synced`). Rationale: `docs/deci
 
 Local-only alternative: `/plugin install af-harness --marketplace Helfiel/app-factory`.
 
+## Harness hooks (Node, cross-platform)
+
+| Level | Hook | Does |
+|---|---|---|
+| Block | `PreToolUse` Write/Edit → `protect-files.mjs` | refuses edits to `.env*`, keys, and repo-listed protected paths |
+| Block | `PreToolUse` Bash → `git-guard.mjs` | refuses force pushes |
+| Confirm | `PreToolUse` Bash → `git-guard.mjs` | asks before new branches, `reset --hard`, `clean -f`, `DROP`/`TRUNCATE` |
+| Fix | `PostToolUse` Write/Edit → `format-file.mjs` | runs the repo's own Prettier; feeds errors back to Claude |
+| Fix | `Stop` → `session-state.mjs` | if the session changed the repo, runs `pnpm verify`; blocks finishing on failure |
+
+Claude hooks are fast feedback, not a guarantee (they do not run on every surface): anything
+that must never happen is enforced again by pre-commit and CI ([D-006], [D-007]).
+
 Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns": ["data/raw/**"] }`.
 
 ## Tests

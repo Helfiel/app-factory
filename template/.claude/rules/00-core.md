@@ -37,6 +37,11 @@
 - Never commit keys, tokens, `.env` files, real dumps or personal data. Only variable names in
   `.env.example`.
 
+## Verification
+- Every repo exposes one `pnpm verify` script (format check, lint, typecheck, tests). Run it
+  before declaring work finished; the harness Stop hook runs it too and blocks on failure.
+- For UI work, also run the app and look at the changed screen.
+
 ## Done means done
 - A feature is a vertical slice, reachable from the UI and tested from a user event
   (`/af-harness:epic`).

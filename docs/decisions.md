@@ -52,3 +52,14 @@
 - **Alternatives rejected:** marketplace declared in each repo's settings (does not reach
   cloud); vendoring skills into every repo (duplicates load when the plugin is also enabled,
   drifts between repos).
+
+## [D-007] Hook strictness: block, confirm, fix
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** Claude (delegated by owner)
+- **Decision:** Three levels. *Block* (deny) only what is never legitimate for the agent:
+  editing secrets/protected paths, force pushes. *Confirm* (ask) what is legitimate only on
+  explicit request: new branches (D-005), hard resets, `git clean -f`, destructive SQL. *Fix*
+  (feedback that Claude must resolve): formatter after each edit, `pnpm verify` before the
+  turn ends when the session changed the repo. Hooks are dependency-free Node scripts.
+- **Alternatives rejected:** blocking lint/typecheck on every edit (slow, interrupts multi-file
+  changes mid-way); warnings only (ignored under pressure); bash/PowerShell scripts (not
+  portable between VS Code on Windows and cloud on Linux).
