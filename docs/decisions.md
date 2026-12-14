@@ -176,6 +176,7 @@
   or in both, two places to search); log only (loses the reasoning of big choices); ADR only
   (heavy for small choices, slow to scan).
 - **ADR:** [D-017-decision-log-and-adrs](adr/D-017-decision-log-and-adrs.md)
+- **Amended by:** [D-027] (ADR criterion).
 
 ## [D-018] Font suggestions are five illustrative pairs, adapted per project
 - **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
@@ -284,3 +285,15 @@
   travel-app is read-only again in this project.
 - **Alternatives rejected:** testing in an `examples/` folder of app-factory (does not exercise
   the real `copier copy` from GitHub, a real CI run, or a cold-start session).
+
+## [D-027] ADR criterion is impact AND real alternatives; no local decision tables
+- **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
+- **Context:** Review from the Exavo project: under D-017 "two serious alternatives" alone
+  triggers an ADR, so cheap choices with many options (category labels had four) would get one;
+  and epics with their own decision tables (Exavo E01-E03: D1, D2...) form a second register.
+- **Decision:** Amends D-017's criterion. An ADR is written only when the decision has impact
+  (costly to reverse, or touches several modules or persistent data) AND at least two serious
+  alternatives were weighed. No document other than `docs/decisions.md` keeps a decision table;
+  epics list their decisions in `decisions:` and cite `[D-NNN]`.
+- **Alternatives rejected:** keep the OR criterion (ADR noise); impact alone (an ADR with one
+  option has no reasoning to record).

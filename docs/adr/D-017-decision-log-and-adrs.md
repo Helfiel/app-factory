@@ -2,6 +2,7 @@
 
 - **Date:** 2026-12-14 · **Status:** accepted · **Decider:** owner
 - **Log entry:** `docs/decisions.md` [D-017]
+- **Amended by:** [D-027]: the ADR criterion becomes impact AND real alternatives.
 
 ## Context
 D-003 made `docs/decisions.md` the single numbered decision log, for app-factory and as a

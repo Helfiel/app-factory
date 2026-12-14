@@ -3,9 +3,9 @@
 - **Date:** YYYY-MM-DD · **Status:** accepted · **Decider:** owner
 - **Log entry:** `docs/decisions.md` [D-NNN] (the single entry point; keep the status identical)
 
-<!-- Copy to docs/adr/D-NNN-<slug>.md only when the decision meets the ADR criterion (D-017):
-costly to reverse, OR it touches several modules or persistent data, OR at least two serious
-alternatives were weighed. Examples: database, auth, data model, external providers, deployment.
+<!-- Copy to docs/adr/D-NNN-<slug>.md only when the decision meets the ADR criterion (D-027):
+impact (costly to reverse, OR it touches several modules or persistent data) AND at least two
+serious alternatives were weighed. Examples: database, auth, data model, external providers, deployment.
 Everything else is a log entry only. -->
 
 ## Context

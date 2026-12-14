@@ -46,9 +46,10 @@
 - Every resolved ambiguity, architectural choice or rejected alternative is recorded in
   `docs/decisions.md` as a numbered entry (`[D-NNN]`) via `/af-harness:decision`. Never
   re-litigate an accepted decision; supersede it with a new entry.
-- `docs/decisions.md` is the single entry point. An important decision (costly to reverse, or
-  touching several modules or persistent data, or with two or more serious alternatives) also
-  gets an ADR `docs/adr/D-NNN-<slug>.md`, linked from its entry. Read the log; open an ADR only
+- `docs/decisions.md` is the single entry point; no other document keeps its own decision table.
+  A decision with impact (costly to reverse, or touching several modules or persistent data)
+  AND two or more serious alternatives also gets an ADR `docs/adr/D-NNN-<slug>.md` (D-027),
+  linked from its entry. Read the log; open an ADR only
   for its reasoning. `node tools/decisions/check-decisions.mjs` keeps the two aligned.
 
 ## Secrets

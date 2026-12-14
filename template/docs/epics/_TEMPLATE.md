@@ -16,7 +16,9 @@ cancelled number. Status lives ONLY in the front matter above; docs/ROADMAP.md i
 from it (node tools/roadmap/build-roadmap.mjs). Statuses: proposed, ready, in-progress, done,
 parked, cancelled. `journey` and `release` place the epic in one cell of
 docs/product/story-map.md (D-016): an epic is a journey x release slice. Epics exist only for
-releases in the `now` or `next` horizon; `order` sorts epics inside their release. -->
+releases in the `now` or `next` horizon; `order` sorts epics inside their release.
+Decisions are never tabled here: record them in docs/decisions.md, list their ids in
+`decisions:` and cite [D-NNN] in the text. -->
 
 ## Outcome
 <!-- What the user can observe when this is done, in 1-3 sentences. No implementation. -->
