@@ -397,3 +397,15 @@
 - **Alternatives rejected:** a marketplace-entry `version` (ignored when `plugin.json` has one,
   and `claude plugin validate` flags both); a CI job that nags on drift (cannot see the claude.ai
   snapshot, so no signal); automating the claude.ai re-sync (no documented API).
+
+## [D-035] claude.ai has "Check for updates" and "Sync automatically"; amends D-034
+- **Date:** 2026-12-15 · **Status:** accepted · **Decider:** owner (reported the option; the earlier
+  research had missed it)
+- **Context:** D-034 said claude.ai documents no force command. The claude.com plugins overview
+  ("Get updates") documents **Check for updates** and, for marketplaces added from github.com,
+  **Sync automatically**. The owner had it on and still saw 0.15.0 with 0.16.0 on main; the cause is
+  not established (candidates: toggle enabled after the push, no webhook or missing GitHub App
+  access, sync of an older default branch, silent sync failures).
+- **Decision:** the forcing procedure and the status warning lead with **Check for updates** and a
+  new session; remove-and-re-add is the last resort. The rest of D-034 stands.
+- **Alternatives rejected:** treating auto-sync as sufficient (contradicted by the observation).

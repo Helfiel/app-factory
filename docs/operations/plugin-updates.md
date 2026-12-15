@@ -9,8 +9,11 @@ updated"), marketplace hosting guide ("Keep users up to date").
 - The version is `plugin.json` `version`, then the marketplace entry `version`. The marketplace entry
   here has none on purpose (a test enforces it). Bump `plugin.json` on every plugin change.
 - Cloud threads and VS Code/terminal (as `af-harness@synced`) get the plugin from the claude.ai
-  account. For a marketplace added from claude.ai, the version is the one claude.ai records; the
-  docs state no refresh interval and no force command.
+  account. For a marketplace added from claude.ai, the version is the one claude.ai records for the
+  plugin. A marketplace you added yourself from github.com has a **Check for updates** button and a
+  **Sync automatically** toggle (claude.com/docs/plugins/overview, "Get updates"). The docs give no
+  interval and no mechanism for a self-added marketplace; for an organization-synced one, automatic
+  sync runs on each push to the default branch through a webhook the app creates.
 - A marketplace added locally (`/plugin marketplace add Helfiel/app-factory`) is separate:
   auto-update is OFF by default for it, and a local copy wins over `@synced` on a name clash.
 
@@ -29,10 +32,14 @@ the check could not reach GitHub: do not read it as up to date.
 
 ## Force the update
 
-- **Cloud and synced (primary):** on claude.ai open Plugin, remove the `Helfiel/app-factory`
-  marketplace and add it again, enable `af-harness`, then start a NEW thread (running threads keep
-  the old copy). Confirm the version shown on the plugin page and in the first status line.
-  OPEN: whether a cheaper "refresh" action exists in the UI is unverified.
+- **Cloud and synced (primary):** on claude.ai open Customize > Plugins, open the
+  `Helfiel/app-factory` marketplace, select **Check for updates**, make sure **Sync automatically**
+  is on, then start a NEW thread (running threads keep the old copy). Confirm the version on the
+  plugin page and in the first status line. If it still shows the old version: check the marketplace
+  page for a last-synced time or error, check that the Claude GitHub App has access to the
+  repository, and as last resort remove and re-add the marketplace.
+- Observed 2026-12-15: with **Sync automatically** reported on, claude.ai still showed 0.15.0 while
+  main had 0.16.0. The cause is not established (see D-035); do not assume auto-sync alone is enough.
 - **VS Code / terminal:** `claude plugin marketplace update helfiel-app-factory`, then
   `claude plugin update af-harness@helfiel-app-factory`, then `/reload-plugins`. For this to track
   `main` without manual steps, add the marketplace locally and turn auto-update on under
