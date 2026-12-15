@@ -53,7 +53,7 @@ export function summarize(f) {
   if (f.latest?.version) {
     const c = f.version ? compareVersions(f.version, f.latest.version) : -1;
     if (c < 0) {
-      warnings.push(`plugin outdated: loaded ${f.version}, ${FACTORY_REPO} main has ${f.latest.version}. Run /reload-plugins, or start a new session; if it persists run \`claude plugin update af-harness@synced\` (or the marketplace id shown by \`claude plugin list\`).`);
+      warnings.push(`plugin outdated: loaded ${f.version}, ${FACTORY_REPO} main has ${f.latest.version}. /reload-plugins only helps when the local copy is already newer. If it stays outdated the claude.ai snapshot is stale: re-sync it on claude.ai (remove and re-add the marketplace), or in VS Code run \`claude plugin marketplace update helfiel-app-factory\` then \`claude plugin update af-harness@helfiel-app-factory\`. Procedure: docs/operations/plugin-updates.md in ${FACTORY_REPO}.`);
     } else if (c > 0) lines.push(`ahead of main (${f.latest.version}): a local or unpublished copy`);
     else lines.push("up to date with main");
   } else {

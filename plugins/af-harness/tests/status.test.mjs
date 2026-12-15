@@ -33,6 +33,12 @@ test("summarize: outdated plugin, missing rules, draft docs, failed check warn",
   assert.equal(r.warnings.length, 4);
 });
 
+test("summarize: outdated warning points at the stale snapshot procedure", () => {
+  const w = summarize({ ...base, version: "0.13.0" }).warnings[0];
+  assert.match(w, /plugin-updates\.md/);
+  assert.match(w, /snapshot/);
+});
+
 test("summarize: unknown latest is not reported as ok", () => {
   const r = summarize({ ...base, latest: null });
   assert.ok(r.lines.some((l) => l.includes("unknown")));

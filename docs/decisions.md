@@ -383,3 +383,17 @@
   template commits one), automatic npm update PRs (noise in a main-only workflow).
 - **Alternatives rejected:** a long security checklist in `00-core` (always-loaded tokens);
   full ASVS level 1 conformance (cost out of proportion for two users).
+
+## [D-034] Stale plugin snapshot: detect, document, no repo-side force
+- **Date:** 2026-12-15 · **Status:** accepted · **Decider:** owner (asked to debug and document)
+- **Context:** claude.ai kept serving af-harness 0.15.0 about 13 h after 0.16.0 was on main, in cloud
+  threads too. The repo was consistent (`plugin.json` 0.16.0, the marketplace entry has no version).
+  For a marketplace added from claude.ai the version is the one claude.ai records, and the docs give
+  no refresh interval or force command.
+- **Decision:** (1) the repo keeps the version only in `plugin.json`; (2) the SessionStart status
+  warning now names the stale snapshot and the fix instead of suggesting only `/reload-plugins`;
+  (3) `docs/operations/plugin-updates.md` holds the diagnosis and forcing procedure; (4) for VS Code
+  an optional local marketplace with auto-update on takes precedence over `@synced`.
+- **Alternatives rejected:** a marketplace-entry `version` (ignored when `plugin.json` has one,
+  and `claude plugin validate` flags both); a CI job that nags on drift (cannot see the claude.ai
+  snapshot, so no signal); automating the claude.ai re-sync (no documented API).
