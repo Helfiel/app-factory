@@ -31,3 +31,11 @@ database:
     PostgreSQL 16 + Drizzle (default): postgres
     SQLite + Drizzle (prototype or local-only app): sqlite
   default: postgres
+
+email:
+  type: str
+  help: Transactional email (D-036). none is the default; resend adds packages/email (Resend adapter behind a small port).
+  choices:
+    No email (default): none
+    Resend (packages/email): resend
+  default: none

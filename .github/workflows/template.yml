@@ -29,13 +29,17 @@ jobs:
       - run: node template/tools/decisions/check-decisions.mjs
 
   render:
-    name: Render and verify (${{ matrix.database }})
+    name: Render and verify (${{ matrix.database }}, email ${{ matrix.email }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         database: [postgres, sqlite]
+        email: [none]
+        include:
+          - database: postgres
+            email: resend
     services:
       postgres:
         image: postgres:16-alpine
@@ -63,7 +67,7 @@ jobs:
       - name: Render the template
         run: |
           uvx --from "copier>=9.4,<10" copier copy --defaults --vcs-ref HEAD \
-            --data project_slug=demo-app --data database=${{ matrix.database }} \
+            --data project_slug=demo-app --data database=${{ matrix.database }} --data email=${{ matrix.email }} \
             . "$RUNNER_TEMP/demo-app"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:

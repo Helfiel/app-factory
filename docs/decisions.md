@@ -409,3 +409,23 @@
 - **Decision:** the forcing procedure and the status warning lead with **Check for updates** and a
   new session; remove-and-re-add is the last resort. The rest of D-034 stands.
 - **Alternatives rejected:** treating auto-sync as sufficient (contradicted by the observation).
+
+## [D-036] Shared utilities: module in the template, no shared package until a second consumer exists
+- **Date:** 2026-12-15 · **Status:** accepted · **Decider:** owner (approved the survey recommendation)
+- **Context:** Survey of the five repos. Only SPFA sends email (Resend, a 92-line `EmailSender` port); auth,
+  rate limiting, config, logging and errors are implemented differently per app (Fastify 4/5, Next 14/15/16,
+  Pages vs App Router). The owner will need email in travel-app and Exavo later. Resend facts checked
+  2026-12-15: free plan 3,000 emails/month, 100/day, 3 domains; a verified domain is needed for real recipients.
+- **Decision:** (1) No shared npm package now: versioning and bump cost across five apps outweighs
+  the saving with one consumer. (2) Email ships as an opt-in Copier question `email: none|resend` that adds
+  `packages/email`: self-contained (no app imports), `EmailSender` port, Resend adapter, `loadEmailConfig`
+  that fails on missing values (no sandbox-sender fallback), never-throws result with stable codes, no recipient
+  in logs, idempotency key, in-memory sender for tests; copy comes from the app catalogs (en, it). It is
+  deliberately extractable unchanged. (3) **Extraction trigger:** when the second app implements email, move
+  `packages/email` to a shared package (or registry entry) instead of copying it again. (4) Auth, sessions,
+  rate limiting stay per project (coupled to data model and security policy). Config validation, `/health`,
+  error codes and `Intl` formatting are already covered by the template and rules; a Zod config module and
+  pino logging need new dependencies and an API app, so they wait for the first template with a Fastify API.
+- **Alternatives rejected:** a shared package now (one consumer, versioning cost); a multi-provider email
+  abstraction (single provider, speculative); copying SPFA's code verbatim (hard-coded English copy, silent
+  sandbox sender fallback, `any`-typed client).
