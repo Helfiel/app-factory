@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse hook: blocks edits to files that must never be changed by the agent.
+// PreToolUse hook: blocks edits (and reads, D-033) of files that must never be changed by the agent.
 // Cross-platform (Node only). Exit code 2 blocks the tool call and shows stderr to Claude.
 // Per-repo extra patterns: `.claude/protected-paths.json` -> { "patterns": ["data/raw/**"] }.
 import { readFileSync, existsSync } from "node:fs";
@@ -12,8 +12,14 @@ const DEFAULT_PATTERNS = [
   "**/.env.*",
   "**/*.pem",
   "**/*.key",
+  "**/*.p12",
+  "**/*.pfx",
+  "**/id_rsa",
+  "**/id_ed25519",
+  "**/.netrc",
+  "**/credentials.json",
 ];
-const ALLOWED = ["**/.env.example", ".env.example", "**/*.env.example"];
+const ALLOWED = ["**/.env.example", ".env.example", "**/*.env.example", "**/.env.example.*", ".env.example.*"];
 
 function globToRegExp(glob) {
   let re = "";
@@ -47,9 +53,12 @@ function main() {
   if (!file) process.exit(0);
   const root = process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd();
   const rel = relative(root, file);
+  // Reads only honour the built-in secret patterns: per-repo extras (raw data, migrations) are
+  // write-protection and must stay readable.
+  const isRead = input?.tool_name === "Read";
   let extra = [];
   const cfg = join(root, ".claude", "protected-paths.json");
-  if (existsSync(cfg)) {
+  if (!isRead && existsSync(cfg)) {
     try {
       extra = JSON.parse(readFileSync(cfg, "utf8")).patterns ?? [];
     } catch (e) {

@@ -4,6 +4,7 @@ Shared foundation for the owner's applications: the Claude harness (plugin), the
 project template, shared config packages and the UI registry. See `README.md` for the layers.
 
 @template/.claude/rules/00-core.md
+@template/.claude/rules/30-security.md
 
 ## This repo
 - The rules above apply to this repo too (it eats its own cooking).

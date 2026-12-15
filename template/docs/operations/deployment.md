@@ -55,6 +55,16 @@ status: draft
 - Migrations are expand/contract (backward compatible): `web` and `migrate` are updated
   independently, and a rollback restores old code on the newer schema.
 
+## Security checklist (D-033)
+Confirm once at setup and after any compose or Caddy change:
+- [ ] Only Caddy listens on 80/443; app, API and database ports are bound to `127.0.0.1` or the
+      internal Docker network, never `0.0.0.0` (`docker compose ps`, `ss -tlnp`).
+- [ ] Containers run as a non-root user; the database role the app uses is not a superuser.
+- [ ] Images are pulled by SHA or the `prod` tag from GHCR, never `:latest`; no secret in
+      images, build args or compose files.
+- [ ] The server env file is mode 600 and outside the deploy directory; SSH is key-only.
+- [ ] A backup was restored into a throwaway container and its row counts checked (see Backups).
+
 ## Backups
 - Encrypted (`age`), off the VM, on a schedule, by a role that can read every row.
 - A backup counts only once restored: a scheduled restore check into a throwaway container,

@@ -41,6 +41,7 @@ procedures (skills) and enforcement (hooks) live in the plugin.
 
 - `template/.claude/rules/10-ui.md`: base UI/UX rules (loaded only when UI files are touched).
 - `template/.claude/rules/05-project-setup.md`: blocks feature work until setup is done.
+- `template/.claude/rules/30-security.md`: security and privacy baseline ([D-033]); CI audit, Dependabot, SHA-pinned actions and pnpm supply-chain settings ship in the template.
 - `template/docs/product/brief.md`, `template/docs/design/brand.json` (+ schema), `DESIGN.md`:
   what `/af-harness:project-setup` fills in (scope → brand → UX).
 - `template/tools/design/build-tokens.mjs`: `brand.json` → Tailwind 4 tokens, WCAG contrast check.

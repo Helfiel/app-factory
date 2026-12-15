@@ -7,6 +7,8 @@ const DENY = [
   { re: /\bgit\s+push\b[^\n;&|]*\s(--force(?!-with-lease)\b|-f\b)/, why: "force push rewrites shared history" },
   { re: /\bgit\s+push\b[^\n;&|]*\s--force-with-lease\b/, why: "force push rewrites shared history" },
 ];
+// D-033: never read a real env file into the conversation (.env.example stays readable).
+const ENV_READ = /\b(cat|head|tail|less|more|bat|type|grep|rg|sed|awk|source|Get-Content|gc|printenv)\b[^\n;&|]*(?:^|[\s/\\"'=])\.env(?:\.(?!example\b)[\w.-]+)?(?=[\s"';&|]|$)/;
 const ASK = [
   { re: /\bgit\s+(checkout\s+-[bB]|switch\s+(-c|--create)|branch\s+(?!-)[\w./-]+)/, why: "work happens on main only (D-005); a branch needs the owner's explicit request" },
   { re: /\bgit\s+reset\s+--hard\b/, why: "git reset --hard discards work" },
@@ -17,6 +19,7 @@ const ASK = [
 
 export function classify(command) {
   for (const r of DENY) if (r.re.test(command)) return { decision: "deny", reason: r.why };
+  if (ENV_READ.test(command)) return { decision: "deny", reason: "reading a real .env file would put secrets into the conversation; ask the owner for the variable names instead" };
   for (const r of ASK) if (r.re.test(command)) return { decision: "ask", reason: r.why };
   return null;
 }

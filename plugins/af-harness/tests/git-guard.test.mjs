@@ -27,3 +27,12 @@ test("lets ordinary commands through", () => {
     assert.equal(classify(c), null, c);
   }
 });
+
+test("denies reading a real env file, allows .env.example and unrelated commands", () => {
+  for (const c of ["cat .env", "cat apps/api/.env.local", "tail -n 5 ./.env.production", "grep KEY .env", "source .env", "Get-Content .env", 'cat "$PWD/.env"']) {
+    assert.equal(classify(c)?.decision, "deny", c);
+  }
+  for (const c of ["cat .env.example", "cp .env.example .env", "git add .env.example", "ls -a", "cat src/environment.ts", "echo .envrc-note"]) {
+    assert.equal(classify(c), null, c);
+  }
+});

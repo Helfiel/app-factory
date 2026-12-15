@@ -46,9 +46,8 @@
   linked from its entry. Read the log; open an ADR only
   for its reasoning. `node tools/decisions/check-decisions.mjs` keeps the two aligned.
 
-## Secrets
-- Never commit keys, tokens, `.env` files, real dumps or personal data. Only variable names in
-  `.env.example`.
+## Security
+- Baseline in `30-security.md` (secrets, input, auth, privacy, supply chain).
 
 ## Verification
 - Every repo exposes one `pnpm verify` script (format check, lint, typecheck, tests, and the

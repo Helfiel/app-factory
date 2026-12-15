@@ -1,3 +1,15 @@
 packages:
   - apps/*
   - packages/*
+
+# Supply-chain guardrails (D-033). Explicit on purpose: defaults differ between pnpm majors.
+# A version published less than 3 days ago is not installed (hijacked releases are usually
+# pulled within hours). Override one package with `minimumReleaseAgeExclude` and say why.
+minimumReleaseAge: 4320
+# Refuse a release whose publish trust dropped versus earlier ones (lost provenance/trusted publisher).
+trustPolicy: no-downgrade
+# Transitive dependencies may not come from git or tarball URLs.
+blockExoticSubdeps: true
+# A dependency with an unlisted build script fails the install instead of being skipped silently.
+# Allowed builds are listed in package.json `pnpm.onlyBuiltDependencies`.
+strictDepBuilds: true

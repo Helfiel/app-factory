@@ -359,3 +359,27 @@
   not published by Samsung; verify on the device.
 - **Alternatives rejected:** a rule in 00-core (always-loaded tokens for data); no default (every
   project would re-ask).
+
+## [D-033] Security and privacy baseline: proportionate controls, mostly automatic
+- **Date:** 2026-12-15 · **Status:** accepted · **Decider:** owner (approved all nine points)
+- **Context:** Personal apps on a shared VM, one maintainer. The risks worth covering are
+  secrets in the repo or in the conversation, a compromised dependency or action, and unsafe
+  defaults in generated code, not targeted attacks.
+- **Decision:** (1) `pnpm-workspace.yaml` sets `minimumReleaseAge: 4320` (3 days),
+  `trustPolicy: no-downgrade`, `blockExoticSubdeps`, `strictDepBuilds`, explicit because defaults
+  differ by pnpm major; template pins were lowered to mature versions (verified by a render and
+  `pnpm verify`). (2) `security.yml`: `pnpm audit --prod --audit-level=high` weekly, on lockfile
+  change and by hand. (3) Dependabot for `github-actions` and `docker` only. (4) Every action
+  pinned to a commit SHA with the tag in a comment (annotated tags peeled to the commit).
+  (5) New `30-security.md` rule (~15 lines); the old Secrets section of `00-core.md` became a
+  one-line pointer, so always-on context grows by one short file. (6) Next.js headers:
+  nosniff, Referrer-Policy, `frame-ancestors 'none'`, HSTS, Permissions-Policy. (7) `protect-files`
+  also blocks reading real secret files (per-repo write-protected paths stay readable), more key
+  names, and `git-guard` denies `cat .env`-style reads (`.env.example` allowed). (8) Privacy
+  rules (no personal data in logs, no external sending without opt-in) live in `30-security.md`.
+  (9) `deployment.md` gains a five-line security checklist. Plugin 0.17.0, rules version 3.
+- **Not adopted:** strict CSP with nonces, SAST, SBOM and image signing, WAF, generic rate
+  limiting (only on login and paid-API routes when they exist), `.npmrc` as protected path (the
+  template commits one), automatic npm update PRs (noise in a main-only workflow).
+- **Alternatives rejected:** a long security checklist in `00-core` (always-loaded tokens);
+  full ASVS level 1 conformance (cost out of proportion for two users).

@@ -1,0 +1,16 @@
+# Keeps the pinned GitHub Actions SHAs and Docker base images current (D-033).
+# npm is deliberately absent: the lockfile plus pnpm `minimumReleaseAge` is the policy, and
+# routine bumps are done by hand at release exits.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: docker
+    directory: /infra
+    schedule:
+      interval: monthly

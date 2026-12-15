@@ -22,7 +22,7 @@ test("parseCopierAnswers", () => {
   assert.equal(parseCopierAnswers(null), null);
 });
 
-const base = { version: "0.14.0", latest: { version: "0.14.0", rulesVersion: "2" }, hasRulesDir: true, rulesVersion: "2", rules: ["00-core.md", "05-project-setup.md", "10-ui.md", "20-planning.md"], copier: { commit: "abc" }, docs: {}, checks: [] };
+const base = { version: "0.14.0", latest: { version: "0.14.0", rulesVersion: "2" }, hasRulesDir: true, rulesVersion: "2", rules: ["00-core.md", "05-project-setup.md", "10-ui.md", "20-planning.md", "30-security.md"], copier: { commit: "abc" }, docs: {}, checks: [] };
 
 test("summarize: healthy has no warnings", () => {
   assert.equal(summarize(base).warnings.length, 0);

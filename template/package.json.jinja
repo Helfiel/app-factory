@@ -29,9 +29,9 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
-    "prettier": "3.10.3",
+    "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   },
   "pnpm": {
@@ -40,6 +40,10 @@
       "better-sqlite3",
 {%- endif %}
       "esbuild"
+    ],
+    "ignoredBuiltDependencies": [
+      "@parcel/watcher",
+      "@swc/core"
     ]
   }
 }

@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 export const FACTORY_REPO = "Helfiel/app-factory";
-export const EXPECTED_RULES = ["00-core.md", "05-project-setup.md", "10-ui.md", "20-planning.md"];
+export const EXPECTED_RULES = ["00-core.md", "05-project-setup.md", "10-ui.md", "20-planning.md", "30-security.md"];
 const CACHE_TTL_MS = 12 * 3600 * 1000;
 
 export function compareVersions(a, b) {
