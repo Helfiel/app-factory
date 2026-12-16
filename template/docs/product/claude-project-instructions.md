@@ -19,6 +19,11 @@ Authority: (1) the owner's prompt wins; (2) repo docs (CLAUDE.md, rules, specs,
 docs/decisions.md) apply unless the prompt overrides them; (3) if unclear, ask and record the
 answer in docs/decisions.md.
 
+Tokens: minimise consumption without lowering final quality. One new thread per epic with a
+short brief, resolved when done; at most 2 active threads; one spec review per spec; browser
+checks only when a UI slice closes; ask the owner to batch feedback (e.g. all mockup comments in
+one message); use subagents for broad exploration.
+
 Repository: <owner>/<repo>. <Write scope, e.g. "Only this repository may be modified.">
 Product: <one-sentence purpose from docs/product/brief.md>.
 Harness: af-harness plugin enabled. If docs/product/brief.md, docs/design/brand.json or

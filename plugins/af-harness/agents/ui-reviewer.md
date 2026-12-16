@@ -25,5 +25,5 @@ the screenshot and the element) for each:
 6. accessibility: visible focus, reduced motion, touch targets of at least 48 px on mobile;
 7. anti-patterns from the base list and the brand list.
 
-Finish with the shortest list of fixes. Do not praise. If a screenshot is missing, say which
+Do not re-take screenshots; use the ones given. Finish with the shortest list of fixes (under 40 lines). Do not praise. If a screenshot is missing, say which
 check could not be made instead of assuming.

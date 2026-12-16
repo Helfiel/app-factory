@@ -21,10 +21,10 @@ effort: medium
    - stay under the 40 KB budget; repeated parts belong in the kit (propose a kit change)
 3. **Build** with `node tools/design/build-mockups.mjs`, open it with the review bar (light/dark,
    device widths from `brand.json`, states, AC overlay) and screenshot light and dark at the
-   primary width and the smallest device; look at them before showing the owner.
+   primary width and the smallest device; look at them before showing the owner. Once per round, not per tweak.
 4. **Show and iterate.** Send the screenshots. Optionally publish the built page as a private
-   Artifact so the owner can comment on the page itself. Apply each round of comments to the
-   fragment, rebuild, re-screenshot.
+   Artifact so the owner can comment on the page itself. Ask the owner to send all comments of a
+   round in one message (D-037); apply them together, rebuild and re-screenshot once.
 5. **Align on approval.** Write or update the epic's EARS criteria (behaviour, citing
    `mockups/<page>.html`), add the `data-ac` markers, run
    `node tools/roadmap/build-roadmap.mjs --check`, record notable choices with

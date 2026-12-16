@@ -40,11 +40,10 @@
 - Every resolved ambiguity, architectural choice or rejected alternative is recorded in
   `docs/decisions.md` as a numbered entry (`[D-NNN]`) via `/af-harness:decision`. Never
   re-litigate an accepted decision; supersede it with a new entry.
-- `docs/decisions.md` is the single entry point; no other document keeps its own decision table.
-  A decision with impact (costly to reverse, or touching several modules or persistent data)
-  AND two or more serious alternatives also gets an ADR `docs/adr/D-NNN-<slug>.md` (D-027),
-  linked from its entry. Read the log; open an ADR only
-  for its reasoning. `node tools/decisions/check-decisions.mjs` keeps the two aligned.
+- `docs/decisions.md` is the single entry point. A decision costly to reverse (several modules
+  or persistent data) AND with two or more serious alternatives also gets an ADR
+  `docs/adr/D-NNN-<slug>.md` (D-027); open an ADR only for its reasoning.
+  `node tools/decisions/check-decisions.mjs` keeps the two aligned.
 
 ## Security
 - Baseline in `30-security.md` (secrets, input, auth, privacy, supply chain).
@@ -53,7 +52,20 @@
 - Every repo exposes one `pnpm verify` script (format check, lint, typecheck, tests, and the
   roadmap and decision checks in `tools/`). Run it before declaring work finished; the harness
   Stop hook runs it too and blocks on failure.
-- For UI work, also run the app and look at the changed screen.
+- For UI work, run the app and look at the changed screen once, when the UI slice closes, not
+  after every edit.
+
+## Token efficiency (D-037)
+Goal: minimum tokens, same final quality. Keep every quality gate; remove only repetition.
+- One thread (session) per epic or task, started with a short brief; end it when done. Do not
+  carry unrelated work in a long thread: every turn re-reads the whole history.
+- One independent spec review per spec; re-run only after structural changes.
+- Browser and screenshot checks once per UI slice, at close; a mockup round is one rebuild and
+  one screenshot pass.
+- Delegate broad exploration to a subagent and take back only its conclusion. Read only what
+  the task needs; do not re-read files you just edited or re-run checks whose inputs did not
+  change.
+- Ask the owner to batch feedback (all mockup comments in one message); apply it in one turn.
 
 ## Done means done
 - A feature is a vertical slice, reachable from the UI and tested from a user event

@@ -6,7 +6,7 @@ effort: medium
 
 # UI review gate
 
-Run every check; report each as pass/fail with evidence. Do steps 1 and 7 yourself (they run
+Run once, when the UI slice closes (not per edit; D-037). Run every check. Do steps 1 and 7 yourself (they run
 the tools and the app); then give the changed files, the mockup path and the screenshot paths to
 the `af-harness:ui-reviewer` agent (Sonnet) for the remaining checks, and verify any fail it
 reports before acting on it (D-028). Report each as pass/fail with evidence. A fail is fixed or explicitly

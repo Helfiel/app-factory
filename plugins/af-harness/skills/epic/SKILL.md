@@ -7,6 +7,8 @@ effort: medium
 # Epic workflow
 
 ## Start
+0. One epic = one fresh thread with a short brief (epic id, goal); end it at Close. Do not
+   continue an old thread for the next epic (D-037).
 1. Read the epic/spec file, its dependencies, and the decisions it cites. Read only what the
    repo's READ routing table says the task needs; never load every doc "for context".
 2. If the epic has UI, open its mockup. A screen without an approved mockup is not built:
@@ -30,7 +32,8 @@ effort: medium
 - **Reachable:** an AC describing an operator action is done only when the action is reachable
   from the UI and exercised by a test that starts from a keyboard or mouse event, not only by
   calling the function.
-- Lint, typecheck, tests and build pass.
+- Lint, typecheck, tests and build pass. UI checks (`/af-harness:ui-review`) run once at slice
+  close, not per edit.
 - Docs updated in the same commit (state, data model, design, roadmap/status), per the repo's
   WRITE routing table. A new decision goes to the decision log.
 

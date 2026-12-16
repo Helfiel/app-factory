@@ -22,4 +22,4 @@ Report, in this order:
    would resolve differently.
 4. **Verdict**: READY or NOT READY, and the shortest list of changes that would make it ready.
 
-Be specific and terse. Do not praise.
+Be specific and terse (under 40 lines). Do not praise.

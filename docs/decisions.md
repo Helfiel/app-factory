@@ -429,3 +429,19 @@
 - **Alternatives rejected:** a shared package now (one consumer, versioning cost); a multi-provider email
   abstraction (single provider, speculative); copying SPFA's code verbatim (hard-coded English copy, silent
   sandbox sender fallback, `any`-typed client).
+
+## [D-037] Token efficiency is a standing harness goal: fewer redundant turns and checks, same gates
+- **Date:** 2026-12-16 · **Status:** accepted · **Decider:** owner (approved the proposal)
+- **Context:** Two threads consumed a large share of the quota. Causes: a thread kept open for days
+  (setup, deploy docs, three mockups, three epics) re-reads its whole history every turn; about 30
+  single-comment mockup turns; up to 3 independent reviews per spec and repeated multi-width browser
+  screenshots on every slice.
+- **Decision:** Minimise tokens without lowering final quality. (1) One fresh thread per epic with a short
+  brief, ended when done; at most 2 active threads. (2) One spec review per spec (re-run only after
+  structural change). (3) Browser/screenshot checks once at UI slice close; one mockup rebuild per
+  feedback round. (4) The owner batches feedback (all mockup comments in one message). (5) Subagents
+  for broad exploration, returning conclusions only. (6) Keep always-on rules lean. Encoded in
+  `00-core.md` (Token efficiency), `claude-project-instructions.md`, the epic, spec, mockup and ui-review
+  skills and the spec-reviewer and ui-reviewer agents. Quality gates are unchanged.
+- **Alternatives rejected:** dropping reviews or screenshots altogether (lowers quality); a hard token
+  budget per thread (not measurable from inside a session).

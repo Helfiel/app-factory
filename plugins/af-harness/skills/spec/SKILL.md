@@ -32,6 +32,7 @@ effort: high
    5. No implementation detail in the spec (no file names, libraries, algorithms unless they
       are the requirement).
    6. Terminology consistent with the glossary/brief.
-6. **Fresh-context review:** run the `af-harness:spec-reviewer` agent (Opus) on the file and address its findings.
+6. **Fresh-context review:** run the `af-harness:spec-reviewer` agent (Opus) once on the file and
+   address its findings. Re-run only if the changes were structural (D-037).
 7. Set `status: ready` only when 5 and 6 are clean and the epic's release is `now`; record any choice made on the way via
    `/af-harness:decision`; run `node tools/roadmap/build-roadmap.mjs`; commit on `main`.
