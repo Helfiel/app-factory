@@ -2,6 +2,7 @@
 name: font-verifier
 description: Verifies candidate Google Fonts (licence, tabular figures, Italian glyphs, weights) with check-font.
 model: haiku
+effort: low
 tools: Bash, Read
 ---
 

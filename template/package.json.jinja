@@ -14,12 +14,13 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
+    "test:changed": "pnpm -r --if-present test:changed",
     "tokens": "node tools/design/build-tokens.mjs",
     "roadmap": "node tools/roadmap/build-roadmap.mjs",
     "db:generate": "pnpm --filter db generate",
     "db:migrate": "pnpm --filter db migrate",
     "check:docs": "node tools/design/build-tokens.mjs --check && node tools/roadmap/build-roadmap.mjs --check && node tools/decisions/check-decisions.mjs && node tools/design/build-mockups.mjs --check",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:docs"
+    "verify": "pnpm -s format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:docs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

@@ -2,6 +2,7 @@
 name: decision-recorder
 description: Writes an already-decided entry into docs/decisions.md (and ADR) and runs the checker.
 model: haiku
+effort: low
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 

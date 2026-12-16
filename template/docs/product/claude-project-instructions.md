@@ -22,7 +22,9 @@ answer in docs/decisions.md.
 Tokens: minimise consumption without lowering final quality. One new thread per epic with a
 short brief, resolved when done; at most 2 active threads; one spec review per spec; browser
 checks only when a UI slice closes; ask the owner to batch feedback (e.g. all mockup comments in
-one message); use subagents for broad exploration.
+one message); use subagents for broad exploration; threads post only for a needed decision or a
+closed slice; targeted tests locally, full verify once before the push that closes a slice;
+low effort for mechanical work.
 
 Repository: <owner>/<repo>. <Write scope, e.g. "Only this repository may be modified.">
 Product: <one-sentence purpose from docs/product/brief.md>.

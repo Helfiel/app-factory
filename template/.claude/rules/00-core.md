@@ -66,6 +66,16 @@ Goal: minimum tokens, same final quality. Keep every quality gate; remove only r
   the task needs; do not re-read files you just edited or re-run checks whose inputs did not
   change.
 - Ask the owner to batch feedback (all mockup comments in one message); apply it in one turn.
+- Locally run only the tests the change touches (`pnpm test:changed`). Run the full
+  `pnpm verify` (with build/e2e) once, before the push that closes a slice, since we push to
+  `main`; CI repeats it. Keep command output short: quiet flags, `| tail`, errors only.
+- Do not load `docs/decisions.md` whole: `grep '^## \[D-'` for the index, read only the entries
+  you need. Run `/af-harness:status` on demand only.
+- Edit mockups with targeted changes to the affected part; never rewrite or republish the whole
+  file for a small tweak.
+- Threads message the owner only for a needed decision or a closed slice, not for "starting" or
+  "done, reload". Use low effort for mechanical work (rename, boilerplate, lint fixes); keep it
+  high for specs and debugging.
 
 ## Done means done
 - A feature is a vertical slice, reachable from the UI and tested from a user event

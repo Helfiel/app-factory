@@ -20,6 +20,7 @@ effort: medium
    (`node tools/roadmap/build-roadmap.mjs`).
 
 ## Implement
+Talk to the owner only for a decision or a closed slice (D-037). Mechanical steps: low effort.
 5. Write the tests that encode the acceptance criteria first; each test name contains its
    `AC-<NN>.<n>` id.
 6. Implement the minimum that makes them pass. Constants and economic or domain parameters go
@@ -32,8 +33,8 @@ effort: medium
 - **Reachable:** an AC describing an operator action is done only when the action is reachable
   from the UI and exercised by a test that starts from a keyboard or mouse event, not only by
   calling the function.
-- Lint, typecheck, tests and build pass. UI checks (`/af-harness:ui-review`) run once at slice
-  close, not per edit.
+- Lint, typecheck, tests and build pass. Locally run only affected tests while working;
+  full `pnpm verify`, build/e2e and `/af-harness:ui-review` once, before the push closing a slice.
 - Docs updated in the same commit (state, data model, design, roadmap/status), per the repo's
   WRITE routing table. A new decision goes to the decision log.
 

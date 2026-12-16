@@ -445,3 +445,17 @@
   skills and the spec-reviewer and ui-reviewer agents. Quality gates are unchanged.
 - **Alternatives rejected:** dropping reviews or screenshots altogether (lowers quality); a hard token
   budget per thread (not measurable from inside a session).
+
+## [D-038] Token efficiency round 2: cheap models and effort for mechanical work, lean command output, fewer messages
+- **Date:** 2026-12-16 · **Status:** accepted · **Decider:** owner (approved all three levers and the travel-app proposals)
+- **Context:** D-037 cut thread length and repeated checks. Remaining costs: intermediate thread messages wake
+  the coordinator for a full turn each; full verify/e2e/build after every edit; long command output re-read each turn;
+  always-loaded decision log.
+- **Decision:** (1) `decision-recorder`, `dep-researcher`, `font-verifier` run on Haiku at `effort: low`;
+  spec-reviewer, ui-reviewer, sibling-auditor stay on Sonnet/Opus; mechanical work in the epic skill uses low effort.
+  (2) Locally only affected tests (`test:changed`), full `pnpm verify` once before the push that closes a slice
+  (we push to `main`, so CI alone would break it), reporters compact (`dot`, `pnpm -s`). (3) Threads message the owner only
+  for a decision or a closed slice. (4) `decisions.md` read via grep index, entries on demand; status only on demand.
+  (5) Mockups edited by targeted change. Plugin 0.19.0, rules version 5.
+- **Alternatives rejected:** an output-truncating hook (hooks cannot reliably rewrite built-in tool output; quiet
+  scripts achieve it without risk); Haiku for spec review (judgement task, revisit after a week of measurements).

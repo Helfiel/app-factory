@@ -2,6 +2,7 @@
 name: dep-researcher
 description: Gathers sourced facts about a candidate package: version, licence, maintenance, alternatives.
 model: haiku
+effort: low
 tools: Read, Grep, Glob, WebFetch, WebSearch
 ---
 
