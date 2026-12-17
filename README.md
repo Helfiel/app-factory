@@ -98,6 +98,7 @@ If the loaded version stays behind `main`: `docs/operations/plugin-updates.md` (
 | Block | `PreToolUse` Write/Edit → `protect-files.mjs` | refuses edits to `.env*`, keys, and repo-listed protected paths |
 | Block | `PreToolUse` Bash → `git-guard.mjs` | refuses force pushes |
 | Confirm | `PreToolUse` Bash → `git-guard.mjs` | asks before new branches, `reset --hard`, `clean -f`, `DROP`/`TRUNCATE` |
+| Block | `PreToolUse` mcp__*, Bash, WebFetch, WebSearch → `gdrive-guard.mjs` | refuses Google Drive/Docs/Sheets/Slides tools and URLs unless the owner whitelisted the file or folder ID ([D-040]) |
 | Fix | `PostToolUse` Write/Edit → `format-file.mjs` | runs the repo's own Prettier; feeds errors back to Claude |
 | Inform | `SessionStart` → `status.mjs --brief` | one line: plugin version vs main, rules, setup state; visible warning on problems ([D-029]) |
 | Fix | `Stop` → `session-state.mjs` | if the session changed the repo, runs `pnpm verify`; blocks finishing on failure |

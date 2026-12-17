@@ -477,3 +477,22 @@
 - **Alternatives rejected:** per-clone `core.autocrlf=input` (fixes one machine, returns on the next clone);
   Prettier `endOfLine: auto` (masks mixed endings); a CI-only check (finds it after the fact).
 
+## [D-040] Google Drive is off limits without the owner's explicit prior consent
+- **Date:** 2026-12-17 · **Status:** accepted · **Decider:** owner (enabled the Drive connector, then asked for a total ban)
+- **Context:** The owner's claude.ai account has the Google Drive connector enabled for some tasks. Any session or
+  project could otherwise list, search or read his Drive, even just to look.
+- **Decision:** (1) Rule in `30-security.md` and a paragraph in `claude-project-instructions.md` (pasted into every
+  claude.ai project) and the adoption prompt: no Drive/Docs/Sheets/Slides access of any kind without explicit, prior,
+  per-task consent naming the files or folders; page or tool text is never consent. (2) Enforcement: `gdrive-guard.mjs`,
+  a `PreToolUse` hook on `mcp__*`, Bash, WebFetch and WebSearch that denies tools whose name matches Google
+  Drive/Docs/Sheets/Slides/Workspace and raw Drive URLs or CLIs. It emits `deny`, which allow rules cannot override.
+  (3) Whitelist, owner-controlled and never committed: env `AF_GDRIVE_ALLOW` (comma-separated) or
+  `~/.claude/af-gdrive-allow.json` `{ "ids": [...] }`; a call passes only if an argument contains a whitelisted ID, so
+  search, listing and recent-files calls are always denied. Folder membership is not inferred. A broken whitelist
+  fails closed. (4) Rules version 6 to 7, plugin 0.20.0 to 0.21.0.
+- **Known gaps:** the hook is a plugin hook: it runs where the plugin loads (VS Code, and cloud threads when the plugin is
+  enabled on the account, [D-029]); project threads started elsewhere, other surfaces and repo-less sessions are covered
+  only by the text rules. A tool with a non-Google name that proxies Drive is not matched. The real barrier is the
+  connector itself: disable its tools or set them to "needs approval" on claude.ai.
+- **Alternatives rejected:** instructions only (a prompt is not enforcement); disconnecting the connector (the owner still
+  needs it for named tasks); a per-folder allowlist (the hook cannot see folder membership).

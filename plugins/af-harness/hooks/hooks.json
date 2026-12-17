@@ -38,6 +38,15 @@
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/git-guard.mjs\""
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*|Bash|WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/gdrive-guard.mjs\""
+          }
+        ]
       }
     ],
     "PostToolUse": [
