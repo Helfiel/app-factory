@@ -72,6 +72,10 @@ Goal: minimum tokens, same final quality. Keep every quality gate; remove only r
   `model: haiku` on each call; use the full model only for reasoning-heavy work (design, review,
   debugging). The plugin agents already pin their model in frontmatter. Never set
   `CLAUDE_CODE_SUBAGENT_MODEL` globally: it degrades reasoning subagents everywhere.
+- Session hygiene: one session per task. When a task closes or you switch tasks, suggest `/clear`
+  or a new session. Before resuming after a long pause (the prompt cache expires when idle, so the
+  whole context is paid again), write a short handoff summary, then `/clear` (or `/compact`)
+  instead of continuing the stale session.
 - Ask the owner to batch feedback (all mockup comments in one message); apply it in one turn.
 - Locally run only the tests the change touches (`pnpm test:changed`). Run the full
   `pnpm verify` (with build/e2e) once, before the push that closes a slice, since we push to
