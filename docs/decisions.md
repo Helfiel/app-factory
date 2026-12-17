@@ -496,3 +496,21 @@
   connector itself: disable its tools or set them to "needs approval" on claude.ai.
 - **Alternatives rejected:** instructions only (a prompt is not enforcement); disconnecting the connector (the owner still
   needs it for named tasks); a per-folder allowlist (the hook cannot see folder membership).
+
+## [D-041] Approval level per project: `auto` by default, `strict` optional
+- **Date:** 2026-12-17 · **Status:** accepted · **Decider:** owner (asked for more autonomy, security as a per-project option)
+- **Context:** Under D-007 the only `ask` outcomes came from `git-guard.mjs`: new branches (D-005), `git reset --hard`,
+  `git clean -f`, destructive SQL. An `ask` prompts even when the session runs in auto or full-auto mode. Cloud sessions
+  that must create a work branch hit the branch prompt on every start. `protect-files`, the Drive guard (D-040) and the
+  force-push check are `deny`, not `ask`, and never prompted.
+- **Decision:** (1) Level per project in `.claude/af-harness.json` `{ "approvals": "auto" | "strict" }`, env `AF_APPROVALS`
+  overrides it; absent file = `auto`; an invalid value or unreadable file fails closed to `strict` with a stderr warning.
+  (2) `auto`: new branches no longer ask; `reset --hard`, `clean -f` and `DROP`/`TRUNCATE` still ask (irreversible).
+  `strict`: the D-007 behaviour. (3) Never configurable: secret read/write denial, Drive denial (D-040), force-push
+  denial; the Stop hook (`pnpm verify`) is a quality gate, not an approval, and is unchanged. (4) Template ships
+  `.claude/af-harness.json` (`auto`); `project-setup` and the adoption prompt ask the owner for the level; rule note in
+  `00-core.md`. (5) Rules version 7 to 8, plugin 0.21.1 to 0.22.0. (6) Side fix: the Drive guard no longer matches its
+  own script name in Bash commands, which blocked any command mentioning it.
+- **Alternatives rejected:** removing every `ask` (loses protection against discarding uncommitted work and DB drops);
+  a third level that also allows those commands (no demand; the owner can add an `allow` rule or set the env var);
+  a user-level setting (the owner wants it per project and committed).

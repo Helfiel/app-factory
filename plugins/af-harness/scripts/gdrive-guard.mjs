@@ -15,7 +15,7 @@ import { homedir } from "node:os";
 
 const MCP_RE = /^mcp__.*(google[\W_]*(drive|docs?|sheets?|slides?|workspace)|gdrive|gsuite|gworkspace)/i;
 const URL_RE =
-  /(drive|docs)\.google\.com|googleapis\.com\/(upload\/)?(drive|v4\/spreadsheets|v1\/documents|v1\/presentations)|\b(gdrive|gdown|gws)\b|\brclone\b[^|;&]*\b(drive|gdrive)\b/i;
+  /(drive|docs)\.google\.com|googleapis\.com\/(upload\/)?(drive|v4\/spreadsheets|v1\/documents|v1\/presentations)|\b(gdrive(?!-guard)|gdown|gws)\b|\brclone\b[^|;&]*\b(drive|gdrive)\b/i;
 
 export function isDriveTool(name) {
   return typeof name === "string" && MCP_RE.test(name);

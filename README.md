@@ -97,7 +97,7 @@ If the loaded version stays behind `main` (update the marketplace via "Check for
 |---|---|---|
 | Block | `PreToolUse` Write/Edit → `protect-files.mjs` | refuses edits to `.env*`, keys, and repo-listed protected paths |
 | Block | `PreToolUse` Bash → `git-guard.mjs` | refuses force pushes |
-| Confirm | `PreToolUse` Bash → `git-guard.mjs` | asks before new branches, `reset --hard`, `clean -f`, `DROP`/`TRUNCATE` |
+| Confirm | `PreToolUse` Bash → `git-guard.mjs` | asks before `reset --hard`, `clean -f`, `DROP`/`TRUNCATE` (always) and new branches (only at approvals `strict`, [D-041]) |
 | Block | `PreToolUse` mcp__*, Bash, WebFetch, WebSearch → `gdrive-guard.mjs` | refuses Google Drive/Docs/Sheets/Slides tools and URLs unless the owner whitelisted the file or folder ID ([D-040]) |
 | Fix | `PostToolUse` Write/Edit → `format-file.mjs` | runs the repo's own Prettier; feeds errors back to Claude |
 | Inform | `SessionStart` → `status.mjs --brief` | one line: plugin version vs main, rules, setup state; visible warning on problems ([D-029]) |
@@ -105,6 +105,10 @@ If the loaded version stays behind `main` (update the marketplace via "Check for
 
 Claude hooks are fast feedback, not a guarantee (they do not run on every surface): anything
 that must never happen is enforced again by pre-commit and CI ([D-006], [D-007]).
+
+Approvals level per project ([D-041]): `.claude/af-harness.json` → `{ "approvals": "auto" | "strict" }`,
+overridden by the env var `AF_APPROVALS`. `auto` is the default (no prompt except irreversible destructive
+commands); `strict` also asks before new branches. Secrets, Google Drive and force pushes are denied at every level.
 
 Extra protected paths per repo: `.claude/protected-paths.json` → `{ "patterns": ["data/raw/**"] }`.
 

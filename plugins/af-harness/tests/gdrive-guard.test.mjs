@@ -23,6 +23,8 @@ test("flags raw Drive access through Bash and WebFetch", () => {
   assert.equal(referencesDrive("Bash", { command: "curl https://www.googleapis.com/drive/v3/files" }), true);
   assert.equal(referencesDrive("WebFetch", { url: "https://docs.google.com/document/d/x" }), true);
   assert.equal(referencesDrive("Bash", { command: "git status" }), false);
+  assert.equal(referencesDrive("Bash", { command: "node scripts/gdrive-guard.mjs" }), false); // the hook's own name is not Drive access
+  assert.equal(referencesDrive("Bash", { command: "gdrive list" }), true);
 });
 
 test("allowlist needs an ID inside the arguments; short entries are ignored", () => {

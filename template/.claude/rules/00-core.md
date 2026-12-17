@@ -10,7 +10,8 @@
   user-facing strings, locale-aware numbers, dates and money. Locales: en + it only; currency:
   EUR only, where money matters; anything else only on explicit request.
 - Work only on `main`: commit and push directly. Branch or PR only when the owner asks, for
-  that task.
+  that task. The confirmation prompt for new branches follows the project approvals level
+  (`.claude/af-harness.json`, D-041): `auto` (default) does not ask, `strict` does.
 - Line endings are LF on every OS: `.gitattributes` has `* text=auto eol=lf` (D-039). Never
   commit CRLF; do not "fix" Prettier by setting `endOfLine: auto`.
 

@@ -99,6 +99,12 @@ Defaults by project type (propose them, the owner decides):
    that share the VM and any deviation from the owner's standard target; keep the standard
    unless the owner says otherwise. Set its `status: approved`.
 
+7. Approvals level (D-041): ask the owner whether hooks may confirm new branches too. `auto`
+   (default, fewer interruptions: only irreversible commands such as `reset --hard`, `clean -f`,
+   `DROP` ask) or `strict` (also asks before a new branch). Write the answer to
+   `.claude/af-harness.json`; record it in `docs/decisions.md` only if not `auto`. Secrets, Google
+   Drive and force pushes are denied at both levels; the env var `AF_APPROVALS` overrides the file.
+
 ## Phase 4 - Story map (`story-map.md`, D-016)
 Run the "Build" part of `/af-harness:roadmap`: journeys (4-8, one mockup page each), the walking
 skeleton R1, the next one or two releases with their outcome and exit evidence, the rest as

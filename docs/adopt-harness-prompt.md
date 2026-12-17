@@ -32,6 +32,9 @@ already says.
      `binary` entries from `template/.gitattributes` (merge into an existing file, keep its other
      rules), then run `git add --renormalize .` and commit the result in its own commit. Keep
      Prettier's `endOfLine` at its default (`lf`) and `.editorconfig` `end_of_line = lf`;
+   - approvals level (D-041): ask me `auto` (default, fewer prompts) or `strict` (also confirm new
+     branches), then create `.claude/af-harness.json` from `template/.claude/af-harness.json` with my
+     answer. Secrets, Google Drive and force pushes stay denied either way;
    - Google Drive ban (D-040): `30-security.md` carries it. Also add the "Google Drive" paragraph
      of `template/docs/product/claude-project-instructions.md` to this repo's CLAUDE.md or tell
      me to paste it into the claude.ai Project instructions;
