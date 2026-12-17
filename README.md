@@ -79,7 +79,7 @@ Once, on the claude.ai account: claude.ai/customize/plugins → add marketplace
 local terminal and VS Code sessions (`af-harness@synced`). Rationale: `docs/decisions.md` [D-006].
 
 Local-only alternative: `/plugin install af-harness --marketplace Helfiel/app-factory`.
-If the loaded version stays behind `main`: `docs/operations/plugin-updates.md` ([D-034]).
+If the loaded version stays behind `main` (update the marketplace via "Check for updates", not only the plugin): `docs/operations/plugin-updates.md` ([D-034]).
 
 ## Agents and models ([D-028])
 

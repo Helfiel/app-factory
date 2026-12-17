@@ -32,14 +32,15 @@ the check could not reach GitHub: do not read it as up to date.
 
 ## Force the update
 
-- **Cloud and synced (primary):** on claude.ai open Customize > Plugins, open the
-  `Helfiel/app-factory` marketplace, select **Check for updates**, make sure **Sync automatically**
-  is on, then start a NEW thread (running threads keep the old copy). Confirm the version on the
+- **Cloud and synced (primary), verified by the owner 2026-12-17:** updating the plugin alone is NOT
+  enough. On claude.ai open Customize > Plugins, open the `Helfiel/app-factory` **marketplace** and
+  select **Check for updates** on the marketplace first; only then does the plugin move to the new
+  version. Then start a NEW thread (running threads keep the old copy). Confirm the version on the
   plugin page and in the first status line. If it still shows the old version: check the marketplace
   page for a last-synced time or error, check that the Claude GitHub App has access to the
-  repository, and as last resort remove and re-add the marketplace.
+  repository, and as last resort remove the marketplace and add it again.
 - Observed 2026-12-15: with **Sync automatically** reported on, claude.ai still showed 0.15.0 while
-  main had 0.16.0. The cause is not established (see D-035); do not assume auto-sync alone is enough.
+  main had 0.16.0. The cause is not established (see D-035); do not assume auto-sync alone is enough: always update the marketplace, not only the plugin.
 - **VS Code / terminal:** `claude plugin marketplace update helfiel-app-factory`, then
   `claude plugin update af-harness@helfiel-app-factory`, then `/reload-plugins`. For this to track
   `main` without manual steps, add the marketplace locally and turn auto-update on under
@@ -49,5 +50,5 @@ the check could not reach GitHub: do not read it as up to date.
 
 ## After a release
 
-Bump once, push, open a new session, read the status line. If it shows the old version, run the
+Bump once, push, run **Check for updates** on the marketplace (not only the plugin), open a new session, read the status line. If it shows the old version, run the
 forcing steps above before relying on new skills, rules or hooks.
