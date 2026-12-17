@@ -68,6 +68,10 @@ Goal: minimum tokens, same final quality. Keep every quality gate; remove only r
 - Delegate broad exploration to a subagent and take back only its conclusion. Read only what
   the task needs; do not re-read files you just edited or re-run checks whose inputs did not
   change.
+- Subagent models: for broad searches and file reads use `Explore` or `general-purpose` with
+  `model: haiku` on each call; use the full model only for reasoning-heavy work (design, review,
+  debugging). The plugin agents already pin their model in frontmatter. Never set
+  `CLAUDE_CODE_SUBAGENT_MODEL` globally: it degrades reasoning subagents everywhere.
 - Ask the owner to batch feedback (all mockup comments in one message); apply it in one turn.
 - Locally run only the tests the change touches (`pnpm test:changed`). Run the full
   `pnpm verify` (with build/e2e) once, before the push that closes a slice, since we push to

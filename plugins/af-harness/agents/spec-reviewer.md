@@ -1,7 +1,7 @@
 ---
 name: spec-reviewer
 description: Reviews an epic spec cold against Definition of Ready and EARS rules.
-model: opus
+model: sonnet
 effort: high
 tools: Read, Grep, Glob
 ---
