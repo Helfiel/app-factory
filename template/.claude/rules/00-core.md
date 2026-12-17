@@ -11,6 +11,8 @@
   EUR only, where money matters; anything else only on explicit request.
 - Work only on `main`: commit and push directly. Branch or PR only when the owner asks, for
   that task.
+- Line endings are LF on every OS: `.gitattributes` has `* text=auto eol=lf` (D-039). Never
+  commit CRLF; do not "fix" Prettier by setting `endOfLine: auto`.
 
 ## Authority (D-008 in app-factory)
 1. The owner's prompt wins over everything else.

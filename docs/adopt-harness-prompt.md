@@ -28,6 +28,10 @@ already says.
      unchanged (the status check reads it; adapted rules keep the marker, it means "adopted from
      rules version N");
    - copy approved tools; adapt to this repo's formats instead of renaming the repo's files;
+   - line endings (D-039): make sure `.gitattributes` contains `* text=auto eol=lf` plus the
+     `binary` entries from `template/.gitattributes` (merge into an existing file, keep its other
+     rules), then run `git add --renormalize .` and commit the result in its own commit. Keep
+     Prettier's `endOfLine` at its default (`lf`) and `.editorconfig` `end_of_line = lf`;
    - fix CLAUDE.md contradictions you found; do not add a second copy of any rule.
 
 4. Decisions: if the repo has several decision tables (ADRs, per-epic tables), move each row into

@@ -1,0 +1,19 @@
+# Line endings (D-039): every text file is LF in the repo and in the working tree, on every OS.
+# Without this, a Windows clone with core.autocrlf=true checks files out as CRLF and
+# `prettier --check` flags them all.
+* text=auto eol=lf
+
+# Binary assets: never touched by line-ending conversion or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary

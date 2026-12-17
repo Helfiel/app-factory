@@ -1,0 +1,17 @@
+# Line endings (D-039): LF everywhere, on every OS. Same rule as template/.gitattributes.
+* text=auto eol=lf
+
+# Binary assets: never touched by line-ending conversion or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary

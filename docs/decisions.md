@@ -459,3 +459,21 @@
   (5) Mockups edited by targeted change. Plugin 0.19.0, rules version 5.
 - **Alternatives rejected:** an output-truncating hook (hooks cannot reliably rewrite built-in tool output; quiet
   scripts achieve it without risk); Haiku for spec review (judgement task, revisit after a week of measurements).
+
+## [D-039] Line endings: `.gitattributes` with `eol=lf`, not Prettier configuration
+- **Date:** 2026-12-17 · **Status:** accepted · **Decider:** owner (reported from the first Windows clone of travel-app)
+- **Context:** On Windows `core.autocrlf=true` checks files out as CRLF; Prettier (default `endOfLine: lf`)
+  then flagged all 237 files in `prettier --check`. The template had `.editorconfig` `end_of_line = lf` but no
+  `.gitattributes`, and nothing in the repo forced the checkout.
+- **Decision:** (1) The template and app-factory itself ship `.gitattributes` with `* text=auto eol=lf` and
+  `binary` entries for images, fonts and PDFs; the lockfile stays text/LF. Checkout is LF regardless of each
+  developer's `core.autocrlf`, so it fixes every clone, not one. (2) Prettier keeps its default `endOfLine: lf`
+  (explicit would be redundant, `auto` would hide the problem). (3) The adoption prompt tells non-Copier apps to
+  merge the same file and run `git add --renormalize .` in a separate commit. (4) A one-line rule in `00-core.md`;
+  rules version 5 to 6, plugin 0.19.0 to 0.20.0. (5) **Build scripts:** no change. The template already declares
+  `ignoredBuiltDependencies` for `@parcel/watcher` and `@swc/core`; both ship prebuilt binaries as optional
+  platform packages (no postinstall in the latest releases, their `build` is a source fallback), so `next dev` and
+  `next build` do not need them on Windows. The install message only reports the explicit ignore.
+- **Alternatives rejected:** per-clone `core.autocrlf=input` (fixes one machine, returns on the next clone);
+  Prettier `endOfLine: auto` (masks mixed endings); a CI-only check (finds it after the fact).
+
