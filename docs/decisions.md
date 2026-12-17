@@ -532,3 +532,9 @@
   boundary D-040 exists for).
 - **Known limit:** ID extraction assumes the connector returns JSON with `id`/`fileId` keys; if its format differs,
   children stay denied (fail closed) and the pattern needs adjusting.
+
+## [D-043] Lighter models for subagents and session hygiene rule
+- **Date:** 2026-12-17 · **Status:** accepted · **Decider:** owner (token usage review: most weekly tokens came from local sessions active over many hours)
+- **Context:** The token budget is dominated by long sessions whose context is resent on every request, and by subagents running on the full model for mechanical work.
+- **Decision:** (1) Plugin agents pin their model in frontmatter: haiku for decision-recorder, dep-researcher and font-verifier; sonnet for spec-reviewer (was opus), sibling-auditor and ui-reviewer. (2) Rule in `00-core.md`: broad searches and file reads use `Explore` or `general-purpose` with `model: haiku` per call; the full model is reserved for reasoning-heavy work. (3) Rule in `00-core.md`: one session per task, suggest `/clear` or a new session at task close, and write a handoff summary then `/clear` or `/compact` before resuming after a long pause (the prompt cache expires when idle). (4) Plugin 0.22.1 to 0.22.2, rules version 8 to 9.
+- **Alternatives rejected:** setting `CLAUDE_CODE_SUBAGENT_MODEL` globally or editing `~/.claude/settings.json` (degrades every reasoning subagent everywhere).
