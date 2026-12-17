@@ -97,8 +97,9 @@ If the loaded version stays behind `main` (update the marketplace via "Check for
 |---|---|---|
 | Block | `PreToolUse` Write/Edit → `protect-files.mjs` | refuses edits to `.env*`, keys, and repo-listed protected paths |
 | Block | `PreToolUse` Bash → `git-guard.mjs` | refuses force pushes |
+| Record | `PostToolUse` mcp__* → the Drive guard in `post` mode | stores IDs returned by folder-scoped search/list/create calls in a per-session temp allowlist ([D-042]) |
 | Confirm | `PreToolUse` Bash → `git-guard.mjs` | asks before `reset --hard`, `clean -f`, `DROP`/`TRUNCATE` (always) and new branches (only at approvals `strict`, [D-041]) |
-| Block | `PreToolUse` mcp__*, Bash, WebFetch, WebSearch → `gdrive-guard.mjs` | refuses Google Drive/Docs/Sheets/Slides tools and URLs unless the owner whitelisted the file or folder ID ([D-040]) |
+| Block | `PreToolUse` mcp__*, Bash, WebFetch, WebSearch → `gdrive-guard.mjs` | refuses Google Drive/Docs/Sheets/Slides tools and URLs unless the owner whitelisted the file or folder ID ([D-040]); files returned by a search scoped to a whitelisted folder are allowed for that session only ([D-042]) |
 | Fix | `PostToolUse` Write/Edit → `format-file.mjs` | runs the repo's own Prettier; feeds errors back to Claude |
 | Inform | `SessionStart` → `status.mjs --brief` | one line: plugin version vs main, rules, setup state; visible warning on problems ([D-029]) |
 | Fix | `Stop` → `session-state.mjs` | if the session changed the repo, runs `pnpm verify`; blocks finishing on failure |

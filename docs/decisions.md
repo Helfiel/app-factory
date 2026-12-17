@@ -514,3 +514,21 @@
 - **Alternatives rejected:** removing every `ask` (loses protection against discarding uncommitted work and DB drops);
   a third level that also allows those commands (no demand; the owner can add an `allow` rule or set the env var);
   a user-level setting (the owner wants it per project and committed).
+
+## [D-042] Drive whitelist covers the children of a whitelisted folder, per session
+- **Date:** 2026-12-17 · **Status:** accepted · **Decider:** owner (reported that reading a file inside a whitelisted folder was denied)
+- **Context:** D-040 matched whitelisted IDs against the call arguments. A search scoped to a whitelisted folder passed, but
+  reading a file found in it was denied, because the file's ID is not the folder's ID. The hook has no Drive credentials and
+  cannot resolve folder membership itself.
+- **Decision:** (1) A `PostToolUse` pass (guard script in `post` mode, matcher `mcp__.*`) inspects allowed search/list calls
+  that are strictly scoped to an allowed folder (`'<id>' in parents`, no `or`/`not`) and allowed create/copy calls naming an
+  allowed parent, and records the IDs in the response in a per-session temp file under `os.tmpdir()` (mode 0600, keyed by
+  `session_id`). (2) The `PreToolUse` pass accepts whitelist IDs plus that session's IDs. (3) Subfolders qualify only if a
+  scoped search returned them, so recursion follows real membership; IDs never returned by an authorized search stay denied.
+  Plain reads never add IDs. Other sessions do not share the list. A broken session file only narrows access.
+  (4) Plugin 0.22.0 to 0.22.1.
+- **Alternatives rejected:** whitelisting every file ID by hand (files are created and renamed all the time); letting
+  the hook call the Drive API (needs credentials in a hook); allowing any ID once the folder is whitelisted (loses the
+  boundary D-040 exists for).
+- **Known limit:** ID extraction assumes the connector returns JSON with `id`/`fileId` keys; if its format differs,
+  children stay denied (fail closed) and the pattern needs adjusting.

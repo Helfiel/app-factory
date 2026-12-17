@@ -64,6 +64,54 @@ test("whitelisted ID passes via env or file; other IDs and ID-less calls stay de
   assert.equal(run({ tool_name: "mcp__Google_Drive__get_file_metadata", tool_input: { fileId: ID } }, { AF_GDRIVE_ALLOW_FILE: f }).out, null);
 });
 
+// --- D-042: children of an allowed folder, via a per-session allowlist ---
+const CHILD = "1ChildFileIdAAAAAAAAAA";
+const SUB = "1SubFolderIdBBBBBBBBB";
+const FOLDER = "1FolderIdWhitelistedXX";
+const sessionDir = () => mkdtempSync(join(tmpdir(), "gd-sess-"));
+const envFor = (d) => ({ AF_GDRIVE_ALLOW: FOLDER, AF_GDRIVE_SESSION_DIR: d });
+const resp = { content: [{ type: "text", text: JSON.stringify({ files: [{ id: CHILD, name: "viaggio-v8" }, { id: SUB }] }) }] };
+const search = (q, sid = "s1", response = resp) => ({ session_id: sid, tool_name: "mcp__Google_Drive__search_files", tool_input: { query: q }, tool_response: response });
+const runPost = (p, e) => spawnSync("node", [script, "post"], { input: JSON.stringify(p), env: { PATH: process.env.PATH, AF_GDRIVE_ALLOW_FILE: "/nonexistent", ...e }, encoding: "utf8" });
+const readAs = (id, e, sid = "s1") => run({ session_id: sid, tool_name: "mcp__Google_Drive__read_file_content", tool_input: { fileId: id } }, e).out;
+const denied = (out) => out?.hookSpecificOutput.permissionDecision === "deny";
+
+test("child file is denied until a folder-scoped search returned it, and only in that session", () => {
+  const e = envFor(sessionDir());
+  assert.equal(denied(readAs(CHILD, e)), true);
+  runPost(search(`'${FOLDER}' in parents`), e);
+  assert.equal(readAs(CHILD, e), null);
+  assert.equal(readAs(SUB, e), null);
+  assert.equal(denied(readAs(CHILD, e, "other-session")), true);
+  assert.equal(denied(readAs("1NeverReturnedByAnySearch", e)), true);
+});
+
+test("widened or unscoped searches record nothing", () => {
+  const e = envFor(sessionDir());
+  for (const q of [`'${FOLDER}' in parents or name contains 'x'`, `not '${FOLDER}' in parents`, "name contains 'x'", `name = '${FOLDER}'`]) {
+    runPost(search(q), e);
+  }
+  assert.equal(denied(readAs(CHILD, e)), true);
+});
+
+test("a created file in an allowed folder is readable; plain reads never expand", () => {
+  const e = envFor(sessionDir());
+  runPost({ session_id: "s1", tool_name: "mcp__Google_Drive__read_file_content", tool_input: { fileId: FOLDER }, tool_response: resp }, e);
+  assert.equal(denied(readAs(CHILD, e)), true);
+  runPost({ session_id: "s1", tool_name: "mcp__Google_Drive__create_file", tool_input: { parentId: FOLDER, title: "n" }, tool_response: { id: "1NewlyCreatedFileIdZZZ" } }, e);
+  assert.equal(readAs("1NewlyCreatedFileIdZZZ", e), null);
+});
+
+test("subfolders chain only through a scoped search that returned them", () => {
+  const e = envFor(sessionDir());
+  const GRAND = "1GrandChildFileIdCCCCC";
+  runPost(search(`'${SUB}' in parents`, "s1", { files: [{ id: GRAND }] }), e); // SUB not yet returned
+  assert.equal(denied(readAs(GRAND, e)), true);
+  runPost(search(`'${FOLDER}' in parents`), e);
+  runPost(search(`'${SUB}' in parents`, "s1", { files: [{ id: GRAND }] }), e);
+  assert.equal(readAs(GRAND, e), null);
+});
+
 test("a broken whitelist file fails closed", () => {
   const f = join(mkdtempSync(join(tmpdir(), "gd-")), "allow.json");
   writeFileSync(f, "{oops");
